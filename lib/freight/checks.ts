@@ -17,7 +17,10 @@ function escapeRegExp(s: string): string {
 }
 
 function pieceCountIn(n: number, quote: string): boolean {
-  if (new RegExp(String.raw`(?<![\d.,])${n}(?![.,]?\d)`).test(quote)) return true;
+  const withCommas = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  for (const written of new Set([String(n), withCommas])) {
+    if (new RegExp(String.raw`(?<![\d.,])${written}(?![.,]?\d)`).test(quote)) return true;
+  }
   const word = NUMBER_WORDS[n];
   if (word && new RegExp(String.raw`\b${word}\b`, "i").test(quote)) return true;
   return n === 1 && new RegExp(String.raw`\b(?:a|an|single)\s+(?:${PACKAGE_WORDS})\b`, "i").test(quote);

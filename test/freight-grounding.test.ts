@@ -46,6 +46,12 @@ test("the piece count must be written in its quote, as digits or a word", () => 
   assert.equal(checkFreightField("pieces", "2.5", "3 cartons", EMAIL).status, "ungrounded");
 });
 
+test("a piece count written with a thousands separator is grounded", () => {
+  const email = "Cargo: 1,240 CTNS flat-pack wardrobes";
+  assert.equal(checkFreightField("pieces", "1240", "1,240 CTNS", email).status, "grounded");
+  assert.equal(checkFreightField("pieces", "240", "1,240 CTNS", email).status, "ungrounded");
+});
+
 test("the weight and volume as written must appear inside their quotes", () => {
   assert.equal(checkFreightField("gross_weight", "86 kg", "Gross weight 86 kg total", EMAIL).status, "grounded");
   assert.equal(checkFreightField("gross_weight", "68 kg", "Gross weight 86 kg total", EMAIL).status, "ungrounded");
