@@ -152,3 +152,15 @@ test("weight figures in an email are found, with per-package and net figures mar
   assert.equal(byText.get("900 kg")?.label, "net");
   assert.equal(byText.get("1,850 kg")?.perPackage, false);
 });
+
+test("'each' after a set of dimensions belongs to the dimensions, not to the weight that follows", () => {
+  const dimsEach = findWeightFigures("Pallets are 120 x 100 x 110 cm each, 2,100 kg in total.");
+  assert.equal(dimsEach[0].perPackage, false);
+  const dimsEachTotal = findWeightFigures("4 pallets of cork stoppers, 120x80x180 cm each, 1,120 kg total, from our factory");
+  assert.equal(dimsEachTotal[0].perPackage, false);
+  const eachCarton = findWeightFigures("Each carton 45x35x30cm, 9.5kg");
+  assert.equal(eachCarton[0].perPackage, true);
+  const perPallet = findWeightFigures("Weight per pallet: 420 kg");
+  assert.equal(perPallet[0].perPackage, true);
+  assert.equal(checkWeight("120 x 100 x 110 cm each, 2,100 kg in total", 2100, 6).status, "verified");
+});

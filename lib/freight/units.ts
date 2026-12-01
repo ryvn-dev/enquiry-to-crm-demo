@@ -72,8 +72,13 @@ export function formatAmount(n: number, decimals = 2): string {
 
 const PACKAGE_WORDS = String.raw`pallets?|plts?|pieces?|pcs?|cartons?|ctns?|crates?|boxes|box|cases?|skids?|packages?|pkgs?|drums?|bags?|units?|items?|containers?|cntrs?`;
 const PER_AFTER = new RegExp(String.raw`^\s*,?\s*(?:each\b|ea\b|apiece\b|per\s+(?:${PACKAGE_WORDS})\b|\/\s*(?:${PACKAGE_WORDS})\b)`, "i");
-/** "each" or "per" earlier on the same line, not followed by "total". */
-const PER_BEFORE = /\b(?:each|per)\b(?![^\n]*\btotal\b)[^\n]*$/i;
+/**
+ * "each carton" or "per pallet" earlier on the same line, not followed by "total".
+ * A bare "each" after dimensions ("120x80x180 cm each, 1,120 kg") belongs to the dimensions.
+ */
+const PER_BEFORE = new RegExp(String.raw`\b(?:each|per)\s+(?:${PACKAGE_WORDS})\b(?![^\n]*\btotal\b)[^\n]*$`, "i");
+/** "total" straight after the figure ("2,100 kg in total", "1,120 kg total"). */
+const TOTAL_AFTER = /^\s*,?\s*(?:in\s+)?total\b/i;
 
 function lineBefore(text: string, index: number): string {
   const start = text.lastIndexOf("\n", index - 1) + 1;
@@ -137,7 +142,7 @@ export function findWeightFigures(text: string): WeightFigure[] {
       amount,
       unit,
       kg: amount !== null && unit !== null ? amount * KG_PER[unit] : null,
-      perPackage: PER_AFTER.test(after) || PER_BEFORE.test(before),
+      perPackage: !TOTAL_AFTER.test(after) && (PER_AFTER.test(after) || PER_BEFORE.test(before)),
       label,
     });
   }
