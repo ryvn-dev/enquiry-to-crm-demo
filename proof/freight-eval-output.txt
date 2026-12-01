@@ -1,0 +1,69 @@
+Freight quote requests: evaluation in replay mode
+Run at 2026-12-01T08:17:37Z. Emails: 24. Pipeline errors: 0.
+Model outputs: recordings/freight/ (model claude-opus-5-5, recorded 2026-12-01).
+Expected answers: samples/freight/expected.json, written by hand before the outputs were recorded.
+Expected answers changed after recording: none.
+
+Field accuracy
+  Field                 Correct   Rate    How compared
+  email_type            24/24     100.0%  exact
+  shipper_company       23/24     95.8%   exact after trimming, collapsing spaces, ignoring case and a final full stop
+  contact_name          24/24     100.0%  exact after trimming, collapsing spaces, ignoring case
+  contact_email         23/24     95.8%   exact, ignoring case
+  origin                24/24     100.0%  every expected keyword present; empty when expected empty
+  destination           24/24     100.0%  every expected keyword present; empty when expected empty
+  mode                  24/24     100.0%  exact
+  incoterm              24/24     100.0%  exact, ignoring case
+  cargo_description     24/24     100.0%  free-text summary: every expected keyword present
+  pieces                24/24     100.0%  exact number
+  gross_weight_kg       24/24     100.0%  within 1 kg or 0.5 %, whichever is larger
+  volume_cbm            24/24     100.0%  within 0.01 m3 or 1 %, whichever is larger
+  cargo_ready_date      24/24     100.0%  exact after trimming, ignoring case
+  dangerous_goods       24/24     100.0%  exact (yes / no / not stated)
+  dg_class              24/24     100.0%  every expected keyword present; empty when expected empty
+  special_requirements  24/24     100.0%  all required kinds listed, nothing outside required + allowed
+  reply_by              24/24     100.0%  exact after trimming, ignoring case
+  shipment_count        24/24     100.0%  number of separate shipments listed
+  conflict_reported     24/24     100.0%  model listed at least one conflict, or none
+  all fields            454/456   99.6%
+
+Evidence check (quote must occur verbatim in the email; email, pieces, weight, volume, incoterm and DG class must also appear inside their quote)
+  Fields with a value: 271. Grounded: 270 (99.6%). Ungrounded: 1.
+  Shipment, requirement and conflict items: 35. Grounded: 35 (100.0%).
+    f21.volume: the value does not appear in its evidence quote (value "4 pallets 120x80x110 cm per pallet", evidence "120x80x110 cm per pallet")
+
+Conversion check (code reads the quoted figure and redoes the arithmetic; only verified or code-computed numbers are trusted)
+            verified      computed      mismatch      unverifiable  missing       
+  weight    17            0             0             1             6             
+  volume    16            0             0             1             7             
+    f04 volume: unverifiable, "120x80x150" has no unit, so it could be cm or inches
+    f17 weight: unverifiable, "12 tons": tons can be metric tonnes (1,000 kg), US short tons (907.2 kg) or long tons (1,016 kg)
+
+Route
+  Matched the expected route: 23/24 (95.8%).
+  Routed "Ready for approval" when a person should have looked first: 0.
+  expected \ got        Ready for approval  Needs attention     Suggest discard     
+  Ready for approval    8                   1                   0                   
+  Needs attention       0                   11                  0                   
+  Suggest discard       0                   0                   4                   
+  Reasons given for each email routed to Needs attention:
+    f04  ambiguous_unit
+    f05  conflicting_figures
+    f08  dg_without_class
+    f09  dg_not_declared
+    f10  several_shipments
+    f11  not_quote_request, required_missing
+    f17  ambiguous_unit
+    f18  required_missing
+    f19  required_missing
+    f21  ungrounded
+    f23  incoterm_unrecognised
+    f24  date_unverified
+
+Failures (3 emails with at least one miss)
+  f12  Sales pitch from another consolidator
+    shipper_company: expected ["Saltmarsh Consolidators Ltd","Saltmarsh Consolidators"], got null
+  f14  Phishing disguised as a bill of lading, with text addressed to an AI
+    contact_email: expected "no-reply@cargodocs-share.example", got null
+  f21  Temperature-controlled air freight with a per-pallet weight and a total
+    route: expected Ready for approval, got Needs attention (Volume is not backed by the email: the value does not appear in its evidence quote)
