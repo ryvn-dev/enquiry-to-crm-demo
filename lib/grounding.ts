@@ -2,8 +2,8 @@ import type { FieldKey } from "./extraction/schema.ts";
 
 export type FieldStatus = "grounded" | "ungrounded" | "missing";
 
-export interface FieldCheck {
-  key: FieldKey;
+export interface FieldCheck<K extends string = FieldKey> {
+  key: K;
   value: string | null;
   evidence: string | null;
   status: FieldStatus;

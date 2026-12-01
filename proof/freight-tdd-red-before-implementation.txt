@@ -1,0 +1,1014 @@
+✖ a value whose quote is in the email is grounded (0.573333ms)
+✖ a value whose quote is not in the email is ungrounded (0.076708ms)
+✖ a value with no quote is ungrounded; no value is missing (0.057208ms)
+✖ the contact email must appear inside its quote (0.058917ms)
+✖ the piece count must be written in its quote, as digits or a word (0.054ms)
+✖ the weight and volume as written must appear inside their quotes (0.047708ms)
+✖ the incoterm must be written in its quote (0.461459ms)
+✖ every number in the DG class must be written in its quote (0.069ms)
+✖ a calendar date is checked against the date written in its quote (0.087625ms)
+✖ a calendar date that differs from its quote is flagged (0.101334ms)
+✖ a missing year means the next such date after the email was received (0.064208ms)
+✖ a weekday that does not fit the date is flagged (0.049917ms)
+✖ a relative date turned into a calendar date is flagged (0.04375ms)
+✖ words kept as written are accepted when they are in the quote (0.038125ms)
+✖ a numeric date that reads two ways is flagged, converted or not (0.039125ms)
+✖ an impossible calendar date is flagged (0.029542ms)
+✖ no date is fine (0.028583ms)
+✖ a complete, grounded, checked quote request is ready for approval with no reasons (1.28375ms)
+✖ missing origin needs attention (0.106792ms)
+✖ missing destination needs attention (0.055542ms)
+✖ missing gross_weight needs attention (0.054416ms)
+✖ missing contact_email needs attention (0.0525ms)
+✖ missing email_type needs attention (0.043916ms)
+✖ missing mode, incoterm, pieces, volume or dates alone do not block approval (0.073625ms)
+✖ a grounded sales_pitch is suggested for discard, whatever else is missing (0.059458ms)
+✖ a grounded newsletter is suggested for discard, whatever else is missing (0.062417ms)
+✖ a grounded phishing is suggested for discard, whatever else is missing (0.099125ms)
+✖ a grounded job_application is suggested for discard, whatever else is missing (0.056458ms)
+✖ a discard type whose quote is not in the email needs attention instead (0.057ms)
+✖ a question about an existing shipment is not a quote request and needs attention (0.056833ms)
+✖ an ungrounded field needs attention (0.04725ms)
+✖ a weight in an unclear unit needs attention (0.04275ms)
+✖ a kg figure that does not match the quoted weight needs attention (0.038041ms)
+✖ dimensions with no unit need attention (0.040459ms)
+✖ a kg figure worked out by code when the model left it empty is accepted (0.034375ms)
+✖ several shipments in one email need attention (0.038875ms)
+✖ conflicting figures reported from the email need attention (0.03775ms)
+✖ a second, different weight in the email needs attention even if the model reported no conflict (0.086125ms)
+✖ net weights and per-package weights that add up are not conflicts (0.05225ms)
+✖ different weights for different shipments are not reported as conflicts (0.05225ms)
+✖ dangerous goods without a class or UN number need attention (0.036917ms)
+✖ dangerous goods with a class pass (0.039542ms)
+✖ batteries mentioned while dangerous goods is not stated need attention (0.043084ms)
+✖ a DG word after 'no', 'not' or 'non' is not a mention (0.053916ms)
+✖ a generic hazard word with dangerous goods not stated needs attention (0.031167ms)
+✖ every Incoterms 2020 rule is accepted; an old or unknown term needs attention (0.547333ms)
+✖ a contact email at our own forwarding company needs attention (0.037583ms)
+✖ an invalid contact email needs attention (0.02875ms)
+✖ a relative date the model turned into a calendar date needs attention (0.042166ms)
+✖ 'ASAP' kept as written passes (0.035666ms)
+✖ an ungrounded special requirement needs attention (0.030625ms)
+✖ text addressed to an AI system needs attention (0.029875ms)
+✖ all reasons are reported, not just the first (0.035584ms)
+✖ the decision is pure: same input, same output, input untouched (0.092334ms)
+✖ amounts: thousands commas, decimal commas and plain decimals (0.61925ms)
+✖ amounts: a dot followed by three digits could be a thousands separator, so it is not read (0.071083ms)
+✖ a weight in kg that matches the model's kg is verified (0.062209ms)
+✖ pounds are converted with 0.45359237 kg per lb (0.059916ms)
+✖ pounds passed off as kilograms are a mismatch, not trusted (0.553958ms)
+✖ tonnes are 1000 kg (0.084959ms)
+✖ 'tons' can mean metric, short or long tons, so it cannot be verified (0.065125ms)
+✖ a weight with no unit cannot be verified (0.050167ms)
+✖ an ambiguous number format cannot be verified (0.0685ms)
+✖ a weight per package is multiplied by the number of packages (0.134333ms)
+✖ a weight per package with no package count cannot be verified (0.0705ms)
+✖ two figures for the same weight must agree (0.049083ms)
+✖ no weight and no kg is missing; kg without a quoted weight is not trusted (0.042208ms)
+✖ when the model gives no kg but the quote is clear, code works it out (0.037ms)
+✖ dimensions in cm with a package count give CBM (0.045ms)
+✖ dimensions with no unit cannot be converted (0.03175ms)
+✖ inches are converted with 0.0254 m per inch (0.038833ms)
+✖ a volume given in CBM or m³ is taken as it is (0.035583ms)
+✖ dimensions of one package are multiplied by the number of packages (0.032833ms)
+✖ dimensions per package with no package count cannot be verified (0.050125ms)
+✖ several groups of dimensions are added up (0.045792ms)
+✖ a volume with no figure the code can read is not trusted (0.034709ms)
+✖ weight figures in an email are found, with per-package and net figures marked (0.05075ms)
+ℹ tests 77
+ℹ suites 0
+ℹ pass 0
+ℹ fail 77
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.781417
+
+✖ failing tests:
+
+test at test/freight-grounding.test.ts:19:1
+✖ a value whose quote is in the email is grounded (0.573333ms)
+  Error: not implemented
+      at checkFreightField (file://<project>/lib/freight/checks.ts:6:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:20:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at test/freight-grounding.test.ts:24:1
+✖ a value whose quote is not in the email is ungrounded (0.076708ms)
+  Error: not implemented
+      at checkFreightField (file://<project>/lib/freight/checks.ts:6:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:25:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at test/freight-grounding.test.ts:30:1
+✖ a value with no quote is ungrounded; no value is missing (0.057208ms)
+  Error: not implemented
+      at checkFreightField (file://<project>/lib/freight/checks.ts:6:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:31:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:35:1
+✖ the contact email must appear inside its quote (0.058917ms)
+  Error: not implemented
+      at checkFreightField (file://<project>/lib/freight/checks.ts:6:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:36:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:42:1
+✖ the piece count must be written in its quote, as digits or a word (0.054ms)
+  Error: not implemented
+      at checkFreightField (file://<project>/lib/freight/checks.ts:6:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:43:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:49:1
+✖ the weight and volume as written must appear inside their quotes (0.047708ms)
+  Error: not implemented
+      at checkFreightField (file://<project>/lib/freight/checks.ts:6:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:50:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:55:1
+✖ the incoterm must be written in its quote (0.461459ms)
+  Error: not implemented
+      at checkFreightField (file://<project>/lib/freight/checks.ts:6:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:56:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:60:1
+✖ every number in the DG class must be written in its quote (0.069ms)
+  Error: not implemented
+      at checkFreightField (file://<project>/lib/freight/checks.ts:6:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:61:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:65:1
+✖ a calendar date is checked against the date written in its quote (0.087625ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:66:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:74:1
+✖ a calendar date that differs from its quote is flagged (0.101334ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:75:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:79:1
+✖ a missing year means the next such date after the email was received (0.064208ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:80:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:84:1
+✖ a weekday that does not fit the date is flagged (0.049917ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:85:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:90:1
+✖ a relative date turned into a calendar date is flagged (0.04375ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:91:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:95:1
+✖ words kept as written are accepted when they are in the quote (0.038125ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:96:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:101:1
+✖ a numeric date that reads two ways is flagged, converted or not (0.039125ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:102:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:106:1
+✖ an impossible calendar date is flagged (0.029542ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:107:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-grounding.test.ts:110:1
+✖ no date is fine (0.028583ms)
+  Error: not implemented
+      at checkFreightDate (file://<project>/lib/freight/dates.ts:8:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-grounding.test.ts:111:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:65:1
+✖ a complete, grounded, checked quote request is ready for approval with no reasons (1.28375ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:66:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at test/freight-route.test.ts:72:3
+✖ missing origin needs attention (0.106792ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:73:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at test/freight-route.test.ts:72:3
+✖ missing destination needs attention (0.055542ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:73:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:72:3
+✖ missing gross_weight needs attention (0.054416ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:73:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:72:3
+✖ missing contact_email needs attention (0.0525ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:73:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:72:3
+✖ missing email_type needs attention (0.043916ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:73:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:79:1
+✖ missing mode, incoterm, pieces, volume or dates alone do not block approval (0.073625ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:80:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:98:3
+✖ a grounded sales_pitch is suggested for discard, whatever else is missing (0.059458ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:99:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:98:3
+✖ a grounded newsletter is suggested for discard, whatever else is missing (0.062417ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:99:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:98:3
+✖ a grounded phishing is suggested for discard, whatever else is missing (0.099125ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:99:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:98:3
+✖ a grounded job_application is suggested for discard, whatever else is missing (0.056458ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:99:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:105:1
+✖ a discard type whose quote is not in the email needs attention instead (0.057ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:106:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:112:1
+✖ a question about an existing shipment is not a quote request and needs attention (0.056833ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:113:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:118:1
+✖ an ungrounded field needs attention (0.04725ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:119:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:124:1
+✖ a weight in an unclear unit needs attention (0.04275ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:125:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:132:1
+✖ a kg figure that does not match the quoted weight needs attention (0.038041ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:133:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:140:1
+✖ dimensions with no unit need attention (0.040459ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:141:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:148:1
+✖ a kg figure worked out by code when the model left it empty is accepted (0.034375ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:149:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:153:1
+✖ several shipments in one email need attention (0.038875ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:154:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:166:1
+✖ conflicting figures reported from the email need attention (0.03775ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:167:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:174:1
+✖ a second, different weight in the email needs attention even if the model reported no conflict (0.086125ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:175:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:180:1
+✖ net weights and per-package weights that add up are not conflicts (0.05225ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:182:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:186:1
+✖ different weights for different shipments are not reported as conflicts (0.05225ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:187:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:199:1
+✖ dangerous goods without a class or UN number need attention (0.036917ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:200:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:205:1
+✖ dangerous goods with a class pass (0.039542ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:206:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:214:1
+✖ batteries mentioned while dangerous goods is not stated need attention (0.043084ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:215:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:222:1
+✖ a DG word after 'no', 'not' or 'non' is not a mention (0.053916ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:224:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:229:1
+✖ a generic hazard word with dangerous goods not stated needs attention (0.031167ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:230:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:236:1
+✖ every Incoterms 2020 rule is accepted; an old or unknown term needs attention (0.547333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 11
+  
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:237:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 11,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/freight-route.test.ts:247:1
+✖ a contact email at our own forwarding company needs attention (0.037583ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:248:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:253:1
+✖ an invalid contact email needs attention (0.02875ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:254:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:258:1
+✖ a relative date the model turned into a calendar date needs attention (0.042166ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:259:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:264:1
+✖ 'ASAP' kept as written passes (0.035666ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:265:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:269:1
+✖ an ungrounded special requirement needs attention (0.030625ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:270:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:274:1
+✖ text addressed to an AI system needs attention (0.029875ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:275:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:279:1
+✖ all reasons are reported, not just the first (0.035584ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:280:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-route.test.ts:291:1
+✖ the decision is pure: same input, same output, input untouched (0.092334ms)
+  Error: not implemented
+      at decideFreightRoute (file://<project>/lib/freight/route.ts:40:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-route.test.ts:294:20)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:9:1
+✖ amounts: thousands commas, decimal commas and plain decimals (0.61925ms)
+  Error: not implemented
+      at parseAmount (file://<project>/lib/freight/units.ts:19:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:10:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at test/freight-units.test.ts:18:1
+✖ amounts: a dot followed by three digits could be a thousands separator, so it is not read (0.071083ms)
+  Error: not implemented
+      at parseAmount (file://<project>/lib/freight/units.ts:19:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:19:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at test/freight-units.test.ts:23:1
+✖ a weight in kg that matches the model's kg is verified (0.062209ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:24:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:29:1
+✖ pounds are converted with 0.45359237 kg per lb (0.059916ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:30:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:36:1
+✖ pounds passed off as kilograms are a mismatch, not trusted (0.553958ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:37:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:42:1
+✖ tonnes are 1000 kg (0.084959ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:43:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:48:1
+✖ 'tons' can mean metric, short or long tons, so it cannot be verified (0.065125ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:49:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:54:1
+✖ a weight with no unit cannot be verified (0.050167ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:55:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:60:1
+✖ an ambiguous number format cannot be verified (0.0685ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:61:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:64:1
+✖ a weight per package is multiplied by the number of packages (0.134333ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:65:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:72:1
+✖ a weight per package with no package count cannot be verified (0.0705ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:73:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:78:1
+✖ two figures for the same weight must agree (0.049083ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:79:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:83:1
+✖ no weight and no kg is missing; kg without a quoted weight is not trusted (0.042208ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:84:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:90:1
+✖ when the model gives no kg but the quote is clear, code works it out (0.037ms)
+  Error: not implemented
+      at checkWeight (file://<project>/lib/freight/units.ts:22:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:91:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:96:1
+✖ dimensions in cm with a package count give CBM (0.045ms)
+  Error: not implemented
+      at checkVolume (file://<project>/lib/freight/units.ts:25:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:97:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:102:1
+✖ dimensions with no unit cannot be converted (0.03175ms)
+  Error: not implemented
+      at checkVolume (file://<project>/lib/freight/units.ts:25:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:103:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:108:1
+✖ inches are converted with 0.0254 m per inch (0.038833ms)
+  Error: not implemented
+      at checkVolume (file://<project>/lib/freight/units.ts:25:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:109:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:115:1
+✖ a volume given in CBM or m³ is taken as it is (0.035583ms)
+  Error: not implemented
+      at checkVolume (file://<project>/lib/freight/units.ts:25:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:116:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:122:1
+✖ dimensions of one package are multiplied by the number of packages (0.032833ms)
+  Error: not implemented
+      at checkVolume (file://<project>/lib/freight/units.ts:25:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:123:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:129:1
+✖ dimensions per package with no package count cannot be verified (0.050125ms)
+  Error: not implemented
+      at checkVolume (file://<project>/lib/freight/units.ts:25:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:130:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:135:1
+✖ several groups of dimensions are added up (0.045792ms)
+  Error: not implemented
+      at checkVolume (file://<project>/lib/freight/units.ts:25:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:136:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:140:1
+✖ a volume with no figure the code can read is not trusted (0.034709ms)
+  Error: not implemented
+      at checkVolume (file://<project>/lib/freight/units.ts:25:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:141:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/freight-units.test.ts:145:1
+✖ weight figures in an email are found, with per-package and net figures marked (0.05075ms)
+  Error: not implemented
+      at findWeightFigures (file://<project>/lib/freight/units.ts:28:9)
+      at TestContext.<anonymous> (file://<project>/test/freight-units.test.ts:147:19)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
