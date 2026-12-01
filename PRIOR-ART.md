@@ -12,3 +12,7 @@ Only ideas and structure were taken. Every line of code in this repository was w
 | tahasiddiquii | [tahasiddiquii/invoice-ap-agent](https://github.com/tahasiddiquii/invoice-ap-agent) | The split of work: the model reads messy text, deterministic tested code makes the decision, and exceptions go to a person. | Enquiries instead of invoices; the decision is a route for a reviewer, and even "Ready for approval" still needs a person to press Approve. |
 | bartoszclapinski | [bartoszclapinski/n8n-order-to-crm](https://github.com/bartoszclapinski/n8n-order-to-crm) | Order or enquiry email to CRM with the model only extracting and plain rules deciding. | A standalone Next.js app with tests and an eval instead of an n8n workflow; the CRM side is a local store, a CSV file and a generic webhook. |
 | aadhar-build | [aadhar-build/argo-eval](https://github.com/aadhar-build/argo-eval) | Approve and reject as the two explicit actions of a review queue. | Seen only in search results; nothing beyond the idea was used. |
+
+## Freight scenario
+
+Added on 2026-12-01. No new search was made: this piece of work allowed no network access apart from the recording calls. The freight checks reuse the grounded-quote idea from the rows above. The conversion factors are the international definitions (1 lb = 0.45359237 kg and 1 in = 0.0254 m, both exact) and the accepted trade terms are the eleven Incoterms 2020 rules, written from memory and not checked against a source during this work.

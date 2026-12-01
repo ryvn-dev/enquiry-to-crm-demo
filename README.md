@@ -68,22 +68,58 @@ The two misses:
 
 Verified on this machine:
 
-- The replay path end to end: `npm test` runs 95 tests, all passing ([proof/test-output.txt](proof/test-output.txt)); `npm run eval` as above; `npm run build` completes with no warnings.
+- The replay path end to end: `npm test` runs 197 tests across both scenarios, all passing ([proof/test-output.txt](proof/test-output.txt)); `npm run eval` for each scenario as shown; `npm run build` completes with no warnings.
 - The three screens and the approve, edit, reject and invalid-email paths, clicked through in a headless browser at 1440 px and 390 px width. The screenshots above come from that run.
-- The routing rules were written as failing tests first ([proof/tdd-red-before-implementation.txt](proof/tdd-red-before-implementation.txt) is the red run, before the code existed).
+- The freight screens, clicked through the same way: approve a ready request, a flagged request refused until the reviewer types the kg, an Incoterm of DDU refused until corrected, reject with a note, and reset.
+- The routing rules were written as failing tests first ([proof/tdd-red-before-implementation.txt](proof/tdd-red-before-implementation.txt) is the red run, before the code existed). The same for the freight checks ([proof/freight-tdd-red-before-implementation.txt](proof/freight-tdd-red-before-implementation.txt)) and for leaving kg and CBM empty when their source text is not in the email ([proof/freight-draft-red.txt](proof/freight-draft-red.txt)).
 - Nothing is written to the CRM store by extraction or routing. Tests cover approve, reject, edits logged with the model's value, a flagged draft that cannot be approved until the reviewer ticks the confirmation box, invalid edited values blocking the save, and an enquiry that can only be decided once.
 - The webhook destination against a local HTTP test server: JSON body, idempotency key, HMAC signature, error status and timeout.
 
 Not verified:
 
-- **Live mode was never run against the real Claude API.** No API key was used. The live code is covered by unit tests with a mocked client, and by the real Anthropic SDK sending its request to a local stub server, which checks the HTTP request and the error handling. The first real call could still fail on something a stub cannot show.
+- **Live mode was never run against the real Claude API**, for either scenario. No API key was used. The live code is covered by unit tests with a mocked client, and by the real Anthropic SDK sending its request to a local stub server, which checks the HTTP request and the error handling. The first real call could still fail on something a stub cannot show.
 - The recordings were made with the Claude Code CLI in print mode (`claude -p`), with the same system prompt, JSON schema, model and effort as the live path. They did not go through the exact Messages API request the live path makes, so live outputs may differ.
-- No real CRM product is connected. The webhook was only tested against the local test server.
+- No real CRM product is connected. The webhook was only tested against the local test server. Approved freight requests go only to a local JSON file (`data/freight-store.json`); there is no CSV export or webhook for them yet.
+- No one who works in freight has reviewed the freight rules or samples.
 - Emails come from `.eml` files in `samples/`. There is no mailbox connection, no HTML email handling and no attachments.
 - There is no login. The reviewer name in the audit log comes from `REVIEWER_NAME`.
 - The JSON store orders writes within one Node process. It is not built for several servers writing at once.
 - Tested on Node 26.12.1 only. `package.json` allows Node 22.18 or newer, the first release that runs TypeScript files directly; that was not tried.
 - Accessibility was not audited.
+
+### Second scenario: freight quote requests
+
+Switch the inbox to **Freight quote requests**. These are emails to the shared sales mailbox of Bramblegate Freight, a made-up forwarder. For each one Claude drafts a quote request: shipper, contact name and email, origin, destination, mode (air, sea FCL, sea LCL, road or unspecified), Incoterm, cargo, pieces, gross weight, volume or dimensions, cargo ready date, dangerous goods (yes, no or not stated) with class or UN number, special requirements and the date the sender wants a reply by.
+
+- Every value needs a word-for-word quote from the email, and code checks the quote is there. Email addresses, piece counts, weights, volumes, Incoterms and DG classes must also appear inside their own quote.
+- For weight and volume the model gives the figure as written and its own total in kg and CBM. Code reads the written figure again and redoes the arithmetic (1 lb = 0.45359237 kg, 1 in = 0.0254 m, per-package figures times the package count). The model's number is used only when the two agree, and the review screen shows the working under the field. A figure code cannot read, such as "12 tons" (metric, short or long?), "120x80x150" with no unit or "1.850", is flagged and the kg or CBM box is left empty for the reviewer.
+- **Needs attention** when origin, destination, gross weight or a contact email is missing; a unit is ambiguous or a conversion does not check out; the thread gives two different weights; dangerous goods are declared without a class or UN number, or batteries and other hazard words appear while DG is not stated; there are several shipments in one email; the Incoterm is not an Incoterms 2020 rule (for example DDU); a date was turned into a calendar date from "next Tuesday" or from "03/12", which reads two ways; a place or weight is marked TBC; the contact is at our own domain; or the email is about an existing shipment rather than a new quote. **Suggest discard** for carrier sales pitches, newsletters, phishing and job applications. A draft the rules are unsure about is never marked Ready.
+
+![Freight review](proof/screenshot-freight-review-desktop.png)
+
+More screens: [inbox](proof/screenshot-freight-inbox-desktop.png), [records and audit log](proof/screenshot-freight-records-desktop.png), and the review at 390 px phone width, rendered at 2x ([top](proof/screenshot-freight-review-phone-top.png), [weight and volume](proof/screenshot-freight-review-phone.png)).
+
+`npm run eval -- --scenario freight` on the 24 freight emails, using recorded outputs. Full output: [proof/freight-eval-output.txt](proof/freight-eval-output.txt).
+
+| Check | Result |
+|---|---|
+| Fields correct (19 compared per email) | 454 of 456 (99.6%) |
+| Field values backed by a quote found in the email | 270 of 271 (99.6%) |
+| Shipment, requirement and conflict quotes found in the email | 35 of 35 (100.0%) |
+| Weight in kg | 17 verified by code, 1 could not be verified (f17, "12 tons"), 6 emails give no weight |
+| Volume in CBM | 16 verified by code, 1 could not be verified (f04, no unit), 7 emails give no volume |
+| Route matched the expected route | 23 of 24 (95.8%): ready 8 of 9, needs attention 11 of 11, discard 4 of 4 |
+| Routed "Ready for approval" when a person should have looked first | 0 |
+
+The three emails with a miss:
+
+- **f12, a sales pitch from another consolidator:** the model left the shipper empty; the expected answer names the sender's company. The schema describes the shipper as "the company that wants the goods moved", and a sales pitch has none, so the model's reading is defensible. It still counts as a miss because the expected answer was written first. The email was still routed to Suggest discard.
+- **f14, phishing dressed up as a bill of lading:** the model left the contact email empty; the expected answer is the sender's no-reply address. The schema asks for the address "for replies", which a no-reply address is not. Counted as a miss; still routed to Suggest discard.
+- **f21, temperature-controlled air freight:** the model wrote the volume as "4 pallets 120x80x110 cm per pallet", joining two separate pieces of the email. That value is not in the email, so the quote check failed and the email went to Needs attention instead of Ready. The arithmetic was right (4.224 m³), but the draft leaves CBM empty because the text it came from is not in the email. This is a safe failure: a person looks at one email more than needed.
+
+The samples and expected answers were not changed after the outputs were recorded.
+
+**The 24 freight emails were written for this demo, by the same author who wrote the expected answers. They are not real customer mail.** The domain rules (which fields are required, what counts as an ambiguous unit, which Incoterms are accepted, when dangerous goods need a class, what belongs in Needs attention) are a developer's reading of freight practice. Someone who runs a real quoting desk should correct them before this is used on real mail.
 
 ### How to run
 
@@ -93,20 +129,21 @@ Needs Node 22.18 or newer (tested on 26.12.1).
 npm install && npm run dev
 ```
 
-Open http://localhost:3000. With no API key set, the app runs in replay mode on the recorded outputs and makes no network calls. The Reset demo button on the Records screen clears everything you saved.
+Open http://localhost:3000. With no API key set, the app runs in replay mode on the recorded outputs and makes no network calls. The reset button on each Records screen clears what you saved in that scenario.
 
 Other commands:
 
 ```bash
-npm test          # 95 tests
-npm run eval      # accuracy, evidence and route report on the 24 samples
+npm test                              # 197 tests
+npm run eval                          # accuracy, evidence and route report on the 24 general samples
+npm run eval -- --scenario freight    # the same for the 24 freight samples, plus the conversion check
 npm run build     # production build; then npm start
 npm run typecheck
 ```
 
 Optional settings, copied from `.env.example` into `.env.local`:
 
-- `ANTHROPIC_API_KEY` switches to live mode. Each email is sent to the Claude API the first time its review screen is opened, and the answer is cached in `data/live-extractions/`. Untested against the real API, see above.
+- `ANTHROPIC_API_KEY` switches to live mode. Each email is sent to the Claude API the first time its review screen is opened, and the answer is cached in `data/live-extractions/` (freight in `data/live-extractions/freight/`). Untested against the real API, see above.
 - `CRM_DESTINATIONS=csv,webhook` adds destinations after the local store. `WEBHOOK_URL` is required for the webhook; `WEBHOOK_SECRET` signs the body.
 - `REVIEWER_NAME` sets the name written to the audit log.
 
@@ -136,9 +173,11 @@ samples/emails/*.eml
 | `lib/route.ts`, `lib/validation.ts`, `lib/dates.ts` | The routing rules, email and phone format checks, and the date ambiguity check. |
 | `lib/review.ts` | Approve, reject and reset. Builds the audit entry with the model value and the saved value for every edited field. |
 | `lib/crm/` | `CrmAdapter` interface, JSON store with atomic writes, local store, CSV file and webhook destinations. |
-| `lib/eval/score.ts`, `scripts/eval.ts` | How each field is compared, and the report. |
-| `scripts/record.ts` | Makes recordings with `claude -p`. Keeps a log in `recordings/calls.log` and refuses to go past 60 calls in total. |
-| `app/` | The three screens (Next.js App Router), the approve and reject server action, and the CSV export route. |
+| `lib/eval/score.ts`, `scripts/eval-general.ts` | How each field is compared, and the report. `scripts/eval.ts` picks the scenario. |
+| `lib/freight/` | The freight scenario: schema and prompt (`spec.ts`), unit conversions (`units.ts`), date checks, quote checks, routing rules (`route.ts`), pipeline, scoring, approval store and inbox. Samples in `samples/freight/`, recordings in `recordings/freight/`, report in `scripts/eval-freight.ts`. |
+| `lib/providers/spec.ts` | What differs between scenarios when calling the model: system prompt, JSON Schema, zod schema and fingerprint. |
+| `scripts/record.ts` | Makes recordings with `claude -p` (`--scenario freight` for freight). Keeps a log in each scenario's `calls.log` and refuses to go past 60 calls per scenario. |
+| `app/` | The screens for both scenarios (Next.js App Router), the approve and reject server actions, and the CSV export route. |
 
 The routing rules, in order:
 
@@ -147,6 +186,8 @@ The routing rules, in order:
 - Otherwise **Ready for approval**. A person still has to press Approve.
 
 How the recordings were made: 25 headless calls on 2026-12-01 between 06:53 and 06:55 UTC, all with `claude-opus-5-5` at effort `medium`. The first call failed because the CLI rejected a `$schema` key in the JSON Schema; after that fix, 24 calls succeeded, one per email. Every call is listed in `recordings/calls.log`, and each recording stores the command, CLI version, model, time and fingerprints. Nothing in `recordings/` was written by hand.
+
+The freight recordings: 24 headless calls on 2026-12-01 between 08:14 and 08:15 UTC, the same way, all with `claude-opus-5-5` at effort `medium`, all successful, one per email. They are listed in `recordings/freight/calls.log`.
 
 ### How to add a destination
 
