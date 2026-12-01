@@ -6,34 +6,15 @@ import { RECORD_FIELD_FOR } from "../../../lib/crm/types.ts";
 import { ENQUIRY_TYPE_LABELS, URGENCY_LABELS, longDateTime, senderName } from "../../../lib/display.ts";
 import { loadEnquiry, nextUndecided } from "../../../lib/enquiries.ts";
 import { ENQUIRY_TYPES, FIELD_KEYS, FIELD_LABELS, URGENCY_LEVELS, type FieldKey } from "../../../lib/extraction/schema.ts";
-import { evidenceSpans, segmentText, type Segment } from "../../../lib/highlight.ts";
 import type { ProcessedEnquiry } from "../../../lib/pipeline.ts";
 import { ROUTE_LABELS } from "../../../lib/route.ts";
+import { EmailView, type Quote } from "../../email-view.tsx";
 import { ReviewForm, type FieldView } from "./review-form.tsx";
 
 export const dynamic = "force-dynamic";
 
-function renderSegments(segments: Segment[], labels: Map<string, string>): ReactNode[] {
-  return segments.map((s) =>
-    s.keys.length === 0 ? (
-      <span key={s.start}>{s.text}</span>
-    ) : (
-      <mark key={s.start} className="ev" title={`Evidence for: ${s.keys.map((k) => labels.get(k) ?? k).join(", ")}`}>
-        {s.startsHere.map((t) => (
-          <span key={t.key} className="ev-tag">
-            {t.label}
-          </span>
-        ))}
-        {s.text}
-      </mark>
-    ),
-  );
-}
-
 function EmailPanel({ enquiry }: { enquiry: ProcessedEnquiry }) {
-  const text = enquiry.email.raw.normalize("NFC");
-  const boundary = text.indexOf("\n\n");
-  const quotes: { key: string; label: string; evidence: string | null }[] = FIELD_KEYS.map((k) => ({
+  const quotes: Quote[] = FIELD_KEYS.map((k) => ({
     key: k,
     label: FIELD_LABELS[k],
     evidence: enquiry.fields[k].evidence,
@@ -48,22 +29,7 @@ function EmailPanel({ enquiry }: { enquiry: ProcessedEnquiry }) {
       quotes.push({ key: `request_${i + 1}`, label: `Request ${i + 1}`, evidence: r.evidence });
     });
   }
-  const labels = new Map(quotes.map((q) => [q.key, q.label]));
-  const segments = segmentText(text, evidenceSpans(text, quotes), [boundary, boundary + 2]);
-  const head = segments.filter((s) => s.start < boundary);
-  const body = segments.filter((s) => s.start >= boundary + 2);
-  return (
-    <section className="card email-card" aria-label="Email">
-      <div className="card-head">
-        <h2>Email</h2>
-        <span className="legend">
-          <mark className="ev" aria-hidden /> quoted as evidence
-        </span>
-      </div>
-      <pre className="email-headers">{renderSegments(head, labels)}</pre>
-      <pre className="email-body">{renderSegments(body, labels)}</pre>
-    </section>
-  );
+  return <EmailView raw={enquiry.email.raw} quotes={quotes} />;
 }
 
 function display(key: FieldKey, value: string | null): ReactNode {

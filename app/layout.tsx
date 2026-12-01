@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { DEFAULT_MODEL } from "../lib/providers/claude.ts";
 import { currentMode, liveModel } from "../lib/providers/index.ts";
-import { recordingsSummary } from "../lib/providers/replay.ts";
+import { recordingsDir, recordingsSummary } from "../lib/providers/replay.ts";
 import { longDateTime } from "../lib/display.ts";
 import { Nav } from "./nav.tsx";
 import "./globals.css";
@@ -28,14 +28,17 @@ function ModeBanner() {
       </div>
     );
   }
-  const s = recordingsSummary();
-  const when = s.lastAt ? longDateTime(s.lastAt).replace(/, \d\d:\d\d UTC$/, "") : "an unknown date";
+  const general = recordingsSummary(recordingsDir("general"));
+  const freight = recordingsSummary(recordingsDir("freight"));
+  const models = [...new Set([...general.models, ...freight.models])].sort();
+  const day = (at: string | null) => (at ? longDateTime(at).replace(/, \d\d:\d\d UTC$/, "") : "an unknown date");
   return (
     <div className="mode mode-replay" role="status">
       <span className="mode-dot" aria-hidden />
       <strong>Replay with recorded model outputs</strong>
       <span className="mode-detail">
-        {s.count} outputs recorded from {s.models.join(", ") || "an unknown model"} on {when}. No API calls are made.
+        {general.count + freight.count} outputs recorded from {models.join(", ") || "an unknown model"} ({general.count} enquiries
+        on {day(general.lastAt)}, {freight.count} freight emails on {day(freight.lastAt)}). No API calls are made.
       </span>
     </div>
   );

@@ -5,6 +5,7 @@ import { ENQUIRY_TYPE_LABELS, longDateTime, shortDateTime } from "../../lib/disp
 import { FIELD_LABELS } from "../../lib/extraction/schema.ts";
 import { ROUTE_LABELS, type Route } from "../../lib/route.ts";
 import { resetDemoAction } from "../actions.ts";
+import { ScenarioSwitch } from "../inbox-list.tsx";
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +78,7 @@ export default function RecordsPage() {
 
   return (
     <>
+      <ScenarioSwitch current="general" general="/records" freight="/freight/records" />
       <div className="page-head">
         <div>
           <h1>Records</h1>

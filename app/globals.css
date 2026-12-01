@@ -921,6 +921,75 @@ mark.ev {
   color: var(--danger);
 }
 
+/* Scenario switch */
+
+.scenarios {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.scenario {
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.scenario:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+.scenario[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Freight draft */
+
+.field-group {
+  display: contents;
+}
+.field-group-title {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.field-group:first-child .field-group-title {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.working {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.working-label {
+  font-weight: 600;
+  color: var(--muted);
+}
+.item-label {
+  font-weight: 600;
+}
+.item-chip {
+  margin-left: 6px;
+}
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Keep the email in view while the draft is checked. */
 @media (min-width: 901px) {
   .review-grid > .email-card {
