@@ -81,15 +81,19 @@ export function trustedNumber(check: ConversionCheck, decimals: number): string 
   return null;
 }
 
-/** The draft as the reviewer first sees it. Numbers the code could not verify are left empty, never filled in. */
+/**
+ * The draft as the reviewer first sees it. A kg or CBM figure is filled in only
+ * when the code verified the arithmetic and the figure it started from is in
+ * the email; otherwise it is left empty for the reviewer, never guessed.
+ */
 export function freightDraftValues(enquiry: ProcessedFreight): FreightValues {
   const values = {} as FreightValues;
   for (const key of FREIGHT_FIELD_KEYS) {
     const v = enquiry.extraction[key].value;
     values[key] = v === null ? null : String(v);
   }
-  values.gross_weight_kg = trustedNumber(enquiry.weight, 1);
-  values.volume_cbm = trustedNumber(enquiry.volume, 3);
+  values.gross_weight_kg = enquiry.fields.gross_weight.status === "grounded" ? trustedNumber(enquiry.weight, 1) : null;
+  values.volume_cbm = enquiry.fields.volume.status === "grounded" ? trustedNumber(enquiry.volume, 3) : null;
   return values;
 }
 

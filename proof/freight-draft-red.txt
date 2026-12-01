@@ -1,0 +1,35 @@
+✔ approving a ready freight request saves one record with the verified kg and CBM (28.353875ms)
+✔ a number the code could not verify is left empty in the draft, and approval needs a person to enter it (3.008459ms)
+✖ a number worked out from an as-written value that is not in the email is left empty (2.719375ms)
+✔ an incoterm outside Incoterms 2020 cannot be saved until it is corrected (1.780834ms)
+✔ an email that is not a quote request cannot be saved as one (3.169833ms)
+✔ the final values are validated: email, required places, positive numbers (0.152458ms)
+✔ rejecting writes an audit entry and no record; a decided email cannot be decided again (1.87575ms)
+✔ reset clears freight records, audit and decisions (2.239875ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.231958
+
+✖ failing tests:
+
+test at test/freight-review.test.ts:53:1
+✖ a number worked out from an as-written value that is not in the email is left empty (2.719375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '4.224' !== null
+  
+      at TestContext.<anonymous> (file://<project>/test/freight-review.test.ts:58:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '4.224',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -50,6 +50,15 @@ test("a number the code could not verify is left empty in the draft, and approva
   assert.deepEqual(store.read().audit[0].changes, [{ field: "gross_weight_kg", modelValue: null, finalValue: "10886.2" }]);
 });
 
+test("a number worked out from an as-written value that is not in the email is left empty", async () => {
+  const e = await freight("f21");
+  assert.equal(e.fields.volume.status, "ungrounded");
+  assert.equal(e.volume.status, "verified");
+  const draft = freightDraftValues(e);
+  assert.equal(draft.volume_cbm, null);
+  assert.equal(draft.gross_weight_kg, "1400");
+});
+
 test("an incoterm outside Incoterms 2020 cannot be saved until it is corrected", async () => {
   const e = await freight("f23");
   const { deps } = setup("freight-ddu");
