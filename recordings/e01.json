@@ -1,0 +1,73 @@
+{
+  "email_id": "e01",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:53:34Z",
+    "duration_ms": 6232,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 803,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "684865c76f2b2627984870ce9ed590db2aa073f3d509fdaf97fdd3dd5eaa51c5"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Dana Whitlock",
+      "evidence": "Dana Whitlock"
+    },
+    "company": {
+      "value": "Fernway Garden Centre",
+      "evidence": "I run Fernway Garden Centre"
+    },
+    "email": {
+      "value": "dana.whitlock@fernway-gardens.example",
+      "evidence": "dana.whitlock@fernway-gardens.example"
+    },
+    "phone": {
+      "value": "0113 496 0571",
+      "evidence": "Tel: 0113 496 0571"
+    },
+    "request": {
+      "value": "Quote for two outdoor PVC banners, 3m x 1m, with eyelets",
+      "evidence": "a quote for two outdoor PVC banners, 3m x 1m each, with eyelets"
+    },
+    "requested_date": {
+      "value": "2026-12-11",
+      "evidence": "We need them by 11 December 2026"
+    },
+    "budget": {
+      "value": "350 GBP",
+      "evidence": "Our budget is about £350 for both"
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "we'd like a quote for two outdoor PVC banners"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "we'd like a quote for two outdoor PVC banners"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for two 3m x 1m outdoor PVC banners with eyelets, artwork supplied as PDF",
+        "evidence": "we'd like a quote for two outdoor PVC banners, 3m x 1m each, with eyelets"
+      }
+    ]
+  }
+}

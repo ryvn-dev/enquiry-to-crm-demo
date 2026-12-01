@@ -1,0 +1,73 @@
+{
+  "email_id": "e16",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:18Z",
+    "duration_ms": 5689,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 699,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "08c0f47f435cc285a13dba47dbf8d625082724ae84e6d5d10192e9ee8b35da9d"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Lucía Ferrer",
+      "evidence": "Lucía Ferrer"
+    },
+    "company": {
+      "value": "Olivar Catering",
+      "evidence": "Somos Olivar Catering"
+    },
+    "email": {
+      "value": "lucia.ferrer@olivar-catering.example",
+      "evidence": "lucia.ferrer@olivar-catering.example"
+    },
+    "phone": {
+      "value": "+44 20 7946 0964",
+      "evidence": "+44 20 7946 0964"
+    },
+    "request": {
+      "value": "Quote for 300 printed A5 menus on 300gsm paper",
+      "evidence": "necesitamos 300 menús impresos en papel de 300 g, tamaño A5"
+    },
+    "requested_date": {
+      "value": "2026-12-17",
+      "evidence": "el 17 de diciembre de 2026"
+    },
+    "budget": {
+      "value": "250 EUR",
+      "evidence": "Nuestro presupuesto es de 250 euros."
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "es",
+      "evidence": "¿Podrían enviarnos un presupuesto?"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "¿Podrían enviarnos un presupuesto?"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for 300 A5 menus on 300gsm paper for a company dinner",
+        "evidence": "necesitamos 300 menús impresos en papel de 300 g, tamaño A5"
+      }
+    ]
+  }
+}

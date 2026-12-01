@@ -1,0 +1,73 @@
+{
+  "email_id": "e03",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:53:47Z",
+    "duration_ms": 6935,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 825,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "6f74bbc0d9803051e024c691fd75de134c5a493da0b6013a12f696585cca4c0d"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Tom Okafor",
+      "evidence": "Tom Okafor\nEvents Coordinator"
+    },
+    "company": {
+      "value": "Brightwell Events",
+      "evidence": "Events Coordinator, Brightwell Events"
+    },
+    "email": {
+      "value": "tom.okafor@brightwell-events.example",
+      "evidence": "tom.okafor@brightwell-events.example"
+    },
+    "phone": {
+      "value": null,
+      "evidence": null
+    },
+    "request": {
+      "value": "Quote for three pull-up banners with carry cases",
+      "evidence": "need three pull-up banners (850mm x 2000mm) with carry cases"
+    },
+    "requested_date": {
+      "value": "2026-12-04",
+      "evidence": "deliver by 4 December 2026"
+    },
+    "budget": {
+      "value": "450 GBP",
+      "evidence": "Budget is up to £450."
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Can you quote and confirm you can deliver by 4 December 2026?"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "Can you quote and confirm you can deliver by 4 December 2026?"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote and delivery confirmation for three 850x2000mm pull-up banners with carry cases",
+        "evidence": "need three pull-up banners (850mm x 2000mm) with carry cases. Can you quote and confirm you can deliver by 4 December 2026?"
+      }
+    ]
+  }
+}

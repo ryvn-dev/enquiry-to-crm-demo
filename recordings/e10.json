@@ -1,0 +1,73 @@
+{
+  "email_id": "e10",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:04Z",
+    "duration_ms": 6468,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 822,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "558a40321639960ec0525849d2173b250fe6c349a4237953069818abf8a45cfe"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Marta Kowalczyk",
+      "evidence": "Marta Kowalczyk | Office Manager"
+    },
+    "company": {
+      "value": "Arbor & Vale Solicitors LLP",
+      "evidence": "Arbor & Vale Solicitors LLP"
+    },
+    "email": {
+      "value": "m.kowalczyk@arbor-legal.example",
+      "evidence": "m.kowalczyk@arbor-legal.example"
+    },
+    "phone": {
+      "value": "0117 496 0718",
+      "evidence": "T: 0117 496 0718"
+    },
+    "request": {
+      "value": "Quote for 2,500 A4 two-colour letterheads on 120gsm uncoated paper",
+      "evidence": "quote for 2,500 A4 letterheads on 120gsm uncoated paper, two colours"
+    },
+    "requested_date": {
+      "value": "2026-12-18",
+      "evidence": "delivery by 18 December 2026"
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Please could you quote for 2,500 A4 letterheads"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "Please could you quote"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for 2,500 A4 letterheads, 120gsm uncoated, two colours, delivered by 18 Dec 2026",
+        "evidence": "quote for 2,500 A4 letterheads on 120gsm uncoated paper, two colours"
+      }
+    ]
+  }
+}

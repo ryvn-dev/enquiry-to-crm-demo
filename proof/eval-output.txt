@@ -1,0 +1,37 @@
+Enquiry to CRM: evaluation in replay mode
+Run at 2026-12-01T07:10:44Z. Emails: 24. Pipeline errors: 0.
+Model outputs: recordings/ (model claude-opus-5-5, recorded 2026-12-01).
+Expected answers: samples/expected.json, written by hand before the outputs were recorded.
+
+Field accuracy
+  Field           Correct   Rate    How compared
+  contact_name    24/24     100.0%  exact after trimming, collapsing spaces, ignoring case
+  company         24/24     100.0%  exact after trimming, collapsing spaces, ignoring case
+  email           24/24     100.0%  exact, ignoring case
+  phone           24/24     100.0%  same last 9 digits (ignores spacing and +44/0 prefixes)
+  request         24/24     100.0%  free-text summary: every expected keyword present (not an exact match)
+  requested_date  23/24     95.8%   exact after trimming, ignoring case
+  budget          24/24     100.0%  exact after removing spaces and commas, ignoring case
+  urgency         24/24     100.0%  exact
+  language        24/24     100.0%  primary language tag; full tag when the expected answer has a region or script
+  enquiry_type    24/24     100.0%  exact
+  request_count   23/24     95.8%   number of separate requests listed
+  all fields      262/264   99.2%
+
+Evidence check (quote must occur verbatim in the email, whitespace and quote marks normalised)
+  Fields with a value: 189. Grounded: 189 (100.0%). Ungrounded: 0.
+  Separate-request quotes: 24. Grounded: 24 (100.0%).
+
+Route
+  Matched the expected route: 24/24 (100.0%).
+  Routed "Ready for approval" when a person should have looked first: 0.
+  expected \ got        Ready for approval  Needs attention     Suggest discard     
+  Ready for approval    14                  0                   0                   
+  Needs attention       0                   8                   0                   
+  Suggest discard       0                   0                   2                   
+
+Failures (2 emails with at least one miss)
+  e07  Angry complaint
+    request_count: expected 1, got 2
+  e18  Spam (phishing)
+    requested_date: expected null, got "within 24 hours"

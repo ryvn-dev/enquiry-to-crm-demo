@@ -1,0 +1,73 @@
+{
+  "email_id": "e21",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:32Z",
+    "duration_ms": 4975,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 624,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "19963831faff8cfd454434ae60049ee2df0a48d0f621e5dcad9600f2780f22a3"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Rosa Delgado",
+      "evidence": "Rosa Delgado"
+    },
+    "company": {
+      "value": "Tidewater Surf School",
+      "evidence": "Tidewater Surf School"
+    },
+    "email": {
+      "value": "rosa.delgado@tidewater-surf.example",
+      "evidence": "rosa.delgado@tidewater-surf.example"
+    },
+    "phone": {
+      "value": "0117 496 0381",
+      "evidence": "0117 496 0381"
+    },
+    "request": {
+      "value": "Investigate faded vinyl stickers from order CP-20297 and propose remedy",
+      "evidence": "Could you look into this and let me know what you can do?"
+    },
+    "requested_date": {
+      "value": null,
+      "evidence": null
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "The 500 vinyl stickers from order CP-20297 have started fading"
+    },
+    "enquiry_type": {
+      "value": "complaint",
+      "evidence": "have started fading after only three weeks outside"
+    },
+    "separate_requests": [
+      {
+        "summary": "Look into faded stickers on order CP-20297 and offer a remedy",
+        "evidence": "Could you look into this and let me know what you can do?"
+      }
+    ]
+  }
+}

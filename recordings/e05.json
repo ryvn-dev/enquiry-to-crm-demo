@@ -1,0 +1,73 @@
+{
+  "email_id": "e05",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:53:54Z",
+    "duration_ms": 6853,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 827,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "f0848e95bff593962afae95ae7ad18263b2778321a2ea3411f14fb5ff0a8438f"
+  },
+  "output": {
+    "contact_name": {
+      "value": "林雅婷",
+      "evidence": "林雅婷\n嵐山茶舍 採購部"
+    },
+    "company": {
+      "value": "嵐山茶舍",
+      "evidence": "我們是嵐山茶舍"
+    },
+    "email": {
+      "value": "yating.lin@lanshan-tea.example",
+      "evidence": "yating.lin@lanshan-tea.example"
+    },
+    "phone": {
+      "value": null,
+      "evidence": null
+    },
+    "request": {
+      "value": "Quote for 2,000 round 5cm stickers for tea gift boxes",
+      "evidence": "想訂製 2,000 張圓形貼紙（直徑 5 公分），用於年節茶葉禮盒"
+    },
+    "requested_date": {
+      "value": "2026-12-18",
+      "evidence": "2026 年 12 月 18 日前交貨"
+    },
+    "budget": {
+      "value": "12000 TWD",
+      "evidence": "新台幣 12,000 元"
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "zh-Hant",
+      "evidence": "麻煩提供報價，謝謝！"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "麻煩提供報價"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote and order for 2,000 round 5cm stickers for New Year tea gift boxes, delivered by 18 Dec 2026",
+        "evidence": "想訂製 2,000 張圓形貼紙（直徑 5 公分），用於年節茶葉禮盒"
+      }
+    ]
+  }
+}

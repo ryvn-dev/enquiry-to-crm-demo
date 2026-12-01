@@ -1,0 +1,73 @@
+{
+  "email_id": "e12",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:10Z",
+    "duration_ms": 6371,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 792,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "31916c607583ebb4499f5edf94c6879ba041d42445ece9974057c85e296716a6"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Kieran Doyle",
+      "evidence": "Kieran Doyle"
+    },
+    "company": {
+      "value": "Harbourline Cafe",
+      "evidence": "Harbourline Cafe"
+    },
+    "email": {
+      "value": "kieran.doyle@harbourline-cafe,example",
+      "evidence": "Please send the quote to my other address kieran.doyle@harbourline-cafe,example"
+    },
+    "phone": {
+      "value": "0114 496 0450",
+      "evidence": "0114 496 0450"
+    },
+    "request": {
+      "value": "Quote for 1,000 DL double-sided 350gsm takeaway menus",
+      "evidence": "we need 1,000 DL takeaway menus, double sided, 350gsm"
+    },
+    "requested_date": {
+      "value": "2026-12-10",
+      "evidence": "Needed by 10 December 2026."
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Hi, we need 1,000 DL takeaway menus"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "Please send the quote"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for 1,000 DL double-sided 350gsm takeaway menus",
+        "evidence": "we need 1,000 DL takeaway menus, double sided, 350gsm"
+      }
+    ]
+  }
+}

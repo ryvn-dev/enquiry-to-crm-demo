@@ -1,0 +1,73 @@
+{
+  "email_id": "e17",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:21Z",
+    "duration_ms": 4792,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 588,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "13b5b8df74c761c1cbd04c5d2663ae4f677c8fe5ce2421a357988a405da58257"
+  },
+  "output": {
+    "contact_name": {
+      "value": null,
+      "evidence": null
+    },
+    "company": {
+      "value": "Quayside Gallery",
+      "evidence": "Quayside Gallery"
+    },
+    "email": {
+      "value": "info@quayside-gallery.example",
+      "evidence": "info@quayside-gallery.example"
+    },
+    "phone": {
+      "value": null,
+      "evidence": null
+    },
+    "request": {
+      "value": "Price list for about 20 canvas prints for an exhibition",
+      "evidence": "We'd want around 20 canvases of different sizes for an exhibition. Can you send a price list?"
+    },
+    "requested_date": {
+      "value": null,
+      "evidence": null
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Hi, do you print canvas?"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "Can you send a price list?"
+    },
+    "separate_requests": [
+      {
+        "summary": "Canvas price list for about 20 canvases in various sizes for an exhibition",
+        "evidence": "We'd want around 20 canvases of different sizes for an exhibition. Can you send a price list?"
+      }
+    ]
+  }
+}

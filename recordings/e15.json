@@ -1,0 +1,73 @@
+{
+  "email_id": "e15",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:17Z",
+    "duration_ms": 7817,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 926,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "1541ddd04695bd6b76f6cad258f177c3a3438ec8d81e3a45086baabadf27ab42"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Felix Brandt",
+      "evidence": "Felix Brandt"
+    },
+    "company": {
+      "value": "Brandt Architekten",
+      "evidence": "Brandt Architekten"
+    },
+    "email": {
+      "value": "felix.brandt@brandt-architekten.example",
+      "evidence": "felix.brandt@brandt-architekten.example"
+    },
+    "phone": {
+      "value": null,
+      "evidence": null
+    },
+    "request": {
+      "value": "12 A0 large format prints on 5mm foamboard for exhibition",
+      "evidence": "12 large format prints on 5mm foamboard, A0 size"
+    },
+    "requested_date": {
+      "value": "04/12",
+      "evidence": "Delivery date 04/12 please"
+    },
+    "budget": {
+      "value": "900 EUR",
+      "evidence": "Budget: €900."
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "For our exhibition we need 12 large format prints"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "we need 12 large format prints on 5mm foamboard, A0 size"
+    },
+    "separate_requests": [
+      {
+        "summary": "12 A0 prints on 5mm foamboard for exhibition, delivered 04/12",
+        "evidence": "we need 12 large format prints on 5mm foamboard, A0 size"
+      }
+    ]
+  }
+}

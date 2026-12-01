@@ -1,0 +1,73 @@
+{
+  "email_id": "e02",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:53:47Z",
+    "duration_ms": 6317,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 781,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "4134a790393a813b1c5cf153c4f2e13454fcb6ac20a99787b2a9027526beb84d"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Priya Raman",
+      "evidence": "Priya Raman"
+    },
+    "company": {
+      "value": "Northgate Physiotherapy",
+      "evidence": "Practice Manager, Northgate Physiotherapy"
+    },
+    "email": {
+      "value": "priya@northgate-physio.example",
+      "evidence": "priya@northgate-physio.example"
+    },
+    "phone": {
+      "value": "07700 900412",
+      "evidence": "07700 900412"
+    },
+    "request": {
+      "value": "Quote for 2,000 business cards and 1,000 appointment cards, matt laminate",
+      "evidence": "Could you send a quote?"
+    },
+    "requested_date": {
+      "value": "2027-01-08",
+      "evidence": "Friday 8 January 2027"
+    },
+    "budget": {
+      "value": "600 GBP",
+      "evidence": "We've set aside £600 for this."
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Could you send a quote?"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "Could you send a quote?"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for 500 business cards for each of 4 physiotherapists plus 1,000 appointment cards with new logo, matt laminate",
+        "evidence": "need 500 business cards for each of our 4 physiotherapists, plus 1,000 appointment cards with our new logo"
+      }
+    ]
+  }
+}

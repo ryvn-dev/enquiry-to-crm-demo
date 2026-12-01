@@ -1,0 +1,73 @@
+{
+  "email_id": "e20",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:27Z",
+    "duration_ms": 4791,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 579,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "e70ce6119432be505324ab32aa03f653f48335bf6e43720be34f6d081a0be539"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Ben Ashworth",
+      "evidence": "Ben Ashworth"
+    },
+    "company": {
+      "value": null,
+      "evidence": null
+    },
+    "email": {
+      "value": "ben.ashworth@student-mail.example",
+      "evidence": "ben.ashworth@student-mail.example"
+    },
+    "phone": {
+      "value": "07700 900276",
+      "evidence": "07700 900276"
+    },
+    "request": {
+      "value": "Two weeks of work experience placement at Copperline",
+      "evidence": "I'd love to do two weeks of work experience at Copperline"
+    },
+    "requested_date": {
+      "value": null,
+      "evidence": null
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Thank you for considering me"
+    },
+    "enquiry_type": {
+      "value": "other",
+      "evidence": "I'd love to do two weeks of work experience at Copperline"
+    },
+    "separate_requests": [
+      {
+        "summary": "Request for a two-week work experience placement (portfolio attached)",
+        "evidence": "I'd love to do two weeks of work experience at Copperline"
+      }
+    ]
+  }
+}

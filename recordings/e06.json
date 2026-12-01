@@ -1,0 +1,68 @@
+{
+  "email_id": "e06",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:53:55Z",
+    "duration_ms": 6070,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 714,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "6a191109612ab0868d8dbd2724a30d05b8b6dcdd2d1215bbcc5e7046d0da7b8a"
+  },
+  "output": {
+    "contact_name": {
+      "value": null,
+      "evidence": null
+    },
+    "company": {
+      "value": null,
+      "evidence": null
+    },
+    "email": {
+      "value": "outreach@rank-boost-pro.example",
+      "evidence": "outreach@rank-boost-pro.example"
+    },
+    "phone": {
+      "value": null,
+      "evidence": null
+    },
+    "request": {
+      "value": "Unsolicited SEO package offer; asks reply YES for free audit",
+      "evidence": "Reply YES to claim your free audit."
+    },
+    "requested_date": {
+      "value": null,
+      "evidence": null
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Our proven SEO package guarantees Page 1 rankings in 30 days or your money back!"
+    },
+    "enquiry_type": {
+      "value": "spam",
+      "evidence": "Special offer this week only: 70% OFF. Reply YES to claim your free audit."
+    },
+    "separate_requests": []
+  }
+}

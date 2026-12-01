@@ -1,0 +1,73 @@
+{
+  "email_id": "e13",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:12Z",
+    "duration_ms": 5802,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 705,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "7a318815ba0f768b796dd26b393fecfbede0c1c2bda8ef351a07faf92762a2f2"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Nadia Haddad",
+      "evidence": "Nadia Haddad"
+    },
+    "company": {
+      "value": "Cedar Yoga Studio",
+      "evidence": "Cedar Yoga Studio"
+    },
+    "email": {
+      "value": "nadia@cedar-yoga.example",
+      "evidence": "nadia@cedar-yoga.example"
+    },
+    "phone": {
+      "value": "020 7946 0215",
+      "evidence": "020 7946 0215"
+    },
+    "request": {
+      "value": "Dispatch date for flyer order CP-20533",
+      "evidence": "Could you tell me when it will be dispatched?"
+    },
+    "requested_date": {
+      "value": "2026-12-05",
+      "evidence": "our open day on 5 December 2026"
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Could you tell me when it will be dispatched?"
+    },
+    "enquiry_type": {
+      "value": "support",
+      "evidence": "I placed order CP-20533 for flyers last week."
+    },
+    "separate_requests": [
+      {
+        "summary": "Confirm dispatch date for flyer order CP-20533",
+        "evidence": "Could you tell me when it will be dispatched?"
+      }
+    ]
+  }
+}

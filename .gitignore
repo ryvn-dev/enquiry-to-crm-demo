@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+tsconfig.tsbuildinfo
+test-output/
+
+# Written by the running app
+data/
+
+.env
+.env.local

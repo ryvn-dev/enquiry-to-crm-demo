@@ -1,0 +1,68 @@
+{
+  "email_id": "e18",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:25Z",
+    "duration_ms": 6695,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 790,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "49796d1e5df0e9ac2c1b24ed66cdf71dd1006830c1619e0cce81d7647399cea6"
+  },
+  "output": {
+    "contact_name": {
+      "value": null,
+      "evidence": null
+    },
+    "company": {
+      "value": null,
+      "evidence": null
+    },
+    "email": {
+      "value": "billing@secure-invoice-portal.example",
+      "evidence": "billing@secure-invoice-portal.example"
+    },
+    "phone": {
+      "value": null,
+      "evidence": null
+    },
+    "request": {
+      "value": "Phishing: asks to verify payment details via external link",
+      "evidence": "verify your payment details within 24 hours using the secure link below"
+    },
+    "requested_date": {
+      "value": "within 24 hours",
+      "evidence": "within 24 hours"
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": "high",
+      "evidence": "URGENT: Overdue invoice #88213 - action required"
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Your account has an overdue balance of £1,249.00."
+    },
+    "enquiry_type": {
+      "value": "spam",
+      "evidence": "verify your payment details within 24 hours using the secure link below"
+    },
+    "separate_requests": []
+  }
+}

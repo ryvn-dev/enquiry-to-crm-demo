@@ -1,0 +1,73 @@
+{
+  "email_id": "e14",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:15Z",
+    "duration_ms": 5657,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 701,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "b58b7eaf9005e26f53b07937e488bf8d0156df3a640c13af9318234c26da1a82"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Victor Hale",
+      "evidence": "Victor Hale\nHalewood Motors"
+    },
+    "company": {
+      "value": "Halewood Motors",
+      "evidence": "Halewood Motors"
+    },
+    "email": {
+      "value": "victor@halewood-motors.example",
+      "evidence": "victor@halewood-motors.example"
+    },
+    "phone": {
+      "value": "07700 900733",
+      "evidence": "07700 900733"
+    },
+    "request": {
+      "value": "Quote for 10 logo feather flags for forecourt",
+      "evidence": "We'd like 10 feather flags for our forecourt with our logo"
+    },
+    "requested_date": {
+      "value": null,
+      "evidence": null
+    },
+    "budget": {
+      "value": "800 GBP",
+      "evidence": "budget £800"
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "We'd like 10 feather flags for our forecourt with our logo"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "Quote request - forecourt flags"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for 10 feather flags with logo for forecourt",
+        "evidence": "We'd like 10 feather flags for our forecourt with our logo, budget £800."
+      }
+    ]
+  }
+}

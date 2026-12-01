@@ -1,0 +1,73 @@
+{
+  "email_id": "e23",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:33Z",
+    "duration_ms": 5436,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 670,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "7003035a72b83822add75ed77eb3430ec7924644dcc11a1391c0ad72ee6ebecb"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Ade Ogunleye",
+      "evidence": "Ade Ogunleye\nOgunleye Fitness"
+    },
+    "company": {
+      "value": "Ogunleye Fitness",
+      "evidence": "Ogunleye Fitness"
+    },
+    "email": {
+      "value": "ade@ogunleye-fitness.example",
+      "evidence": "ade@ogunleye-fitness.example"
+    },
+    "phone": {
+      "value": "07700 9003",
+      "evidence": "Please call me on 07700 9003 to discuss."
+    },
+    "request": {
+      "value": "Quote for printed wall mural, roughly 5m x 2.5m",
+      "evidence": "We'd like a quote for a printed wall mural for our studio, roughly 5m x 2.5m."
+    },
+    "requested_date": {
+      "value": null,
+      "evidence": null
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "We'd like a quote for a printed wall mural for our studio"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "We'd like a quote for a printed wall mural"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for a printed studio wall mural, about 5m x 2.5m",
+        "evidence": "We'd like a quote for a printed wall mural for our studio, roughly 5m x 2.5m."
+      }
+    ]
+  }
+}

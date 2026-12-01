@@ -1,0 +1,77 @@
+{
+  "email_id": "e07",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:53:55Z",
+    "duration_ms": 8231,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 987,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "bbf5110d57fd1e79b4189ffda2272323124e1710bb1ea06aae2f0a8bbf831dd1"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Gareth Pryce",
+      "evidence": "Gareth Pryce"
+    },
+    "company": {
+      "value": "Pryce Plumbing & Heating",
+      "evidence": "Pryce Plumbing & Heating"
+    },
+    "email": {
+      "value": "g.pryce@pryce-plumbing.example",
+      "evidence": "g.pryce@pryce-plumbing.example"
+    },
+    "phone": {
+      "value": "07700 900187",
+      "evidence": "Call me on 07700 900187 today."
+    },
+    "request": {
+      "value": "Redo wrong-colour van vinyl lettering at shop's cost, or full refund",
+      "evidence": "I want this redone at your cost this week, or a full refund."
+    },
+    "requested_date": {
+      "value": "this week",
+      "evidence": "redone at your cost this week"
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": "high",
+      "evidence": "Call me on 07700 900187 today."
+    },
+    "language": {
+      "value": "en",
+      "evidence": "I am extremely disappointed."
+    },
+    "enquiry_type": {
+      "value": "complaint",
+      "evidence": "The vinyl lettering you fitted to our two vans last Thursday is the wrong blue"
+    },
+    "separate_requests": [
+      {
+        "summary": "Redo the wrong-colour van livery lettering at Copperline's cost this week, or give a full refund (order CP-19876)",
+        "evidence": "I want this redone at your cost this week, or a full refund."
+      },
+      {
+        "summary": "Phone the customer back today",
+        "evidence": "Call me on 07700 900187 today."
+      }
+    ]
+  }
+}

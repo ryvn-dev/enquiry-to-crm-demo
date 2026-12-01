@@ -1,0 +1,73 @@
+{
+  "email_id": "e24",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:38Z",
+    "duration_ms": 5655,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 687,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "490f4530c74840c2cd119b95d1184db836d18191b80ba31d09b02eb4db7a01a8"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Carla Jennings",
+      "evidence": "Carla Jennings"
+    },
+    "company": {
+      "value": "Pinecrest Studio",
+      "evidence": "Pinecrest Studio is bringing a small pop-up exhibition"
+    },
+    "email": {
+      "value": "carla@pinecrest-studio.example",
+      "evidence": "carla@pinecrest-studio.example"
+    },
+    "phone": {
+      "value": "+1 201 555 0147",
+      "evidence": "+1 201 555 0147"
+    },
+    "request": {
+      "value": "Print 30 A2 matte 200gsm posters for collection",
+      "evidence": "30 A2 posters printed on matte 200gsm, collected from your shop"
+    },
+    "requested_date": {
+      "value": "2027-01-14",
+      "evidence": "We need them by 14 January 2027"
+    },
+    "budget": {
+      "value": "500 USD",
+      "evidence": "Budget is $500"
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "we'd like 30 A2 posters printed on matte 200gsm"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "we'd like 30 A2 posters printed on matte 200gsm"
+    },
+    "separate_requests": [
+      {
+        "summary": "Print 30 A2 posters on matte 200gsm, collected from shop",
+        "evidence": "we'd like 30 A2 posters printed on matte 200gsm, collected from your shop"
+      }
+    ]
+  }
+}

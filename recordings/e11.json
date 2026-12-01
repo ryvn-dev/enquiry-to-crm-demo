@@ -1,0 +1,73 @@
+{
+  "email_id": "e11",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:08Z",
+    "duration_ms": 5740,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 716,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "c569e283ee1793196f5bb7455c8fbaaa28422379b9f8ac8241b6b85ce13f06ad"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Aisha Bello",
+      "evidence": "Aisha Bello\nClub Secretary"
+    },
+    "company": {
+      "value": "Riverside Runners",
+      "evidence": "Club Secretary, Riverside Runners"
+    },
+    "email": {
+      "value": "aisha.bello@riverside-runners.example",
+      "evidence": "aisha.bello@riverside-runners.example"
+    },
+    "phone": {
+      "value": "07700 900348",
+      "evidence": "My number is 07700 900348."
+    },
+    "request": {
+      "value": "40 printed club hoodies with logo front, names back",
+      "evidence": "40 hoodies with our logo on the front and names on the back"
+    },
+    "requested_date": {
+      "value": null,
+      "evidence": null
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": "low",
+      "evidence": "No rush at all."
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Do you do textile printing or should I look elsewhere?"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "Riverside Runners would like 40 hoodies"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for 40 hoodies printed with club logo on front and names on back (asks whether textile printing is offered)",
+        "evidence": "Riverside Runners would like 40 hoodies with our logo on the front and names on the back"
+      }
+    ]
+  }
+}

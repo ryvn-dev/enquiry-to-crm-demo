@@ -1,0 +1,77 @@
+{
+  "email_id": "e04",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:53:47Z",
+    "duration_ms": 6217,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 774,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "cedd929254a49c7b36ead53c6c51d9d37d3f8b4b231c2aabf971f4bac0791fba"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Hannah Lindqvist",
+      "evidence": "Hannah Lindqvist"
+    },
+    "company": {
+      "value": "Saltmarsh Bakery",
+      "evidence": "Saltmarsh Bakery"
+    },
+    "email": {
+      "value": "hannah@saltmarsh-bakery.example",
+      "evidence": "hannah@saltmarsh-bakery.example"
+    },
+    "phone": {
+      "value": "020 7946 0832",
+      "evidence": "020 7946 0832"
+    },
+    "request": {
+      "value": "Quote for six A2 foamboard menu boards; check invoice delivery charge",
+      "evidence": "could you quote for six A2 foamboard menu boards for our new cafe counter?"
+    },
+    "requested_date": {
+      "value": "2026-12-15",
+      "evidence": "before 15 December 2026"
+    },
+    "budget": {
+      "value": null,
+      "evidence": null
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Thanks so much,"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "could you quote for six A2 foamboard menu boards"
+    },
+    "separate_requests": [
+      {
+        "summary": "Quote for six A2 foamboard menu boards for new cafe counter, needed before 15 December 2026",
+        "evidence": "could you quote for six A2 foamboard menu boards for our new cafe counter?"
+      },
+      {
+        "summary": "Check invoice CP-20411 for duplicate delivery charge and send corrected copy",
+        "evidence": "I think invoice CP-20411 from October charged us twice for delivery."
+      }
+    ]
+  }
+}

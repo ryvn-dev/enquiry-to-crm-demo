@@ -1,0 +1,14 @@
+From: Accounts Payable <billing@secure-invoice-portal.example>
+To: hello@copperline-print.example
+Subject: URGENT: Overdue invoice #88213 - action required
+Date: Tue, 24 Nov 2026 03:03:00 +0000
+
+Dear customer,
+
+Your account has an overdue balance of £1,249.00. To avoid suspension of services, verify your payment details within 24 hours using the secure link below:
+
+http://secure-invoice-portal.example/verify
+
+Failure to act will result in legal action.
+
+Accounts Payable Department

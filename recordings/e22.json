@@ -1,0 +1,73 @@
+{
+  "email_id": "e22",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:32Z",
+    "duration_ms": 6849,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 788,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "1dc9bd24636108789f268690d3ec9c2ddaa9d609758714ccc57d3a937a0b4444"
+  },
+  "output": {
+    "contact_name": {
+      "value": "James Whitfield",
+      "evidence": "James Whitfield"
+    },
+    "company": {
+      "value": "Whitfield Joinery",
+      "evidence": "Whitfield Joinery"
+    },
+    "email": {
+      "value": "james@whitfield-joinery.example",
+      "evidence": "james@whitfield-joinery.example"
+    },
+    "phone": {
+      "value": "07700 900514",
+      "evidence": "07700 900514"
+    },
+    "request": {
+      "value": "Accept quote Q-3021 for four vehicle magnets",
+      "evidence": "Happy to go ahead with the 4 magnets at £180."
+    },
+    "requested_date": {
+      "value": "2026-12-07",
+      "evidence": "Can we have them by 7 December 2026?"
+    },
+    "budget": {
+      "value": "180 GBP",
+      "evidence": "the 4 magnets at £180"
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "Thanks for this. Happy to go ahead with the 4 magnets at £180."
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "Happy to go ahead with the 4 magnets at £180."
+    },
+    "separate_requests": [
+      {
+        "summary": "Go ahead with the order for 4 vehicle magnets at £180 (quote Q-3021), needed by 7 December 2026",
+        "evidence": "Happy to go ahead with the 4 magnets at £180. Can we have them by 7 December 2026?"
+      }
+    ]
+  }
+}

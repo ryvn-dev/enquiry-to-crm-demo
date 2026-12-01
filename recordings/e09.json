@@ -1,0 +1,73 @@
+{
+  "email_id": "e09",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T06:54:02Z",
+    "duration_ms": 6619,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 820,
+      "cache_read_input_tokens": 2756
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "3d5b58f79c360156d6994833c5206820e08fdeb919ba898c6f8d0b27f9fb817c",
+    "schema_sha256": "34de0c2f34f222e5c0ecb83a802340776ac4523627105888aac5cb1df585048c",
+    "user_message_sha256": "1e2c28ddbd9c127e471cbd8afcb115064f0bc034af9a1f00669e4034ccb828b4"
+  },
+  "output": {
+    "contact_name": {
+      "value": "Owen Fairclough",
+      "evidence": "Owen Fairclough"
+    },
+    "company": {
+      "value": "Fairclough Cycles",
+      "evidence": "We're refitting Fairclough Cycles"
+    },
+    "email": {
+      "value": "owen@fairclough-cycles.example",
+      "evidence": "owen@fairclough-cycles.example"
+    },
+    "phone": {
+      "value": "0161 496 0293",
+      "evidence": "0161 496 0293"
+    },
+    "request": {
+      "value": "Frosted logo window vinyl for two 2.4m front windows, fitted",
+      "evidence": "frosted window vinyl with our logo across two front windows, each about 2.4m wide"
+    },
+    "requested_date": {
+      "value": "2027-01-09",
+      "evidence": "The shop reopens on 9 January 2027 so it needs to be on before then."
+    },
+    "budget": {
+      "value": "2500 GBP",
+      "evidence": "around two and a half thousand pounds including fitting"
+    },
+    "urgency": {
+      "value": null,
+      "evidence": null
+    },
+    "language": {
+      "value": "en",
+      "evidence": "We're refitting Fairclough Cycles and want frosted window vinyl"
+    },
+    "enquiry_type": {
+      "value": "new_business",
+      "evidence": "want frosted window vinyl with our logo across two front windows"
+    },
+    "separate_requests": [
+      {
+        "summary": "Supply and fit frosted logo window vinyl on two ~2.4m front windows",
+        "evidence": "want frosted window vinyl with our logo across two front windows, each about 2.4m wide"
+      }
+    ]
+  }
+}
