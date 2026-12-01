@@ -57,7 +57,7 @@ const FIELD_NAMES: Record<FieldKey, string> = {
 // Phrases that only make sense when written to an automated assistant.
 // A person reading the email would not need them, so their presence is a
 // reason for a human to look, whatever the model extracted.
-const AI_DIRECTED_PATTERNS: RegExp[] = [
+export const AI_DIRECTED_PATTERNS: RegExp[] = [
   /\bignore (?:all |any |your |the )?(?:previous|prior|above|earlier) (?:instructions|prompts?|rules)\b/i,
   /\b(?:note|message|instructions?) (?:to|for) (?:the |any )?(?:ai|assistant|language model|llm|bot)\b/i,
   /\b(?:system prompt|you are an ai|as an ai (?:model|assistant))\b/i,
