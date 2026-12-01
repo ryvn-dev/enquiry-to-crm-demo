@@ -1,5 +1,5 @@
 Freight quote requests: evaluation in replay mode
-Run at 2026-12-01T08:17:37Z. Emails: 24. Pipeline errors: 0.
+Run at 2026-12-01T08:31:00Z. Emails: 24. Pipeline errors: 0.
 Model outputs: recordings/freight/ (model claude-opus-5-5, recorded 2026-12-01).
 Expected answers: samples/freight/expected.json, written by hand before the outputs were recorded.
 Expected answers changed after recording: none.
