@@ -1,0 +1,116 @@
+{
+  "email_id": "f05",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:27Z",
+    "duration_ms": 11164,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1505,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "20d65fa346df83c9d8ad7e17042dedeeb53d3998d54d5bd165ccf79840490579"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Could Bramblegate quote air freight for us please?"
+    },
+    "shipper_company": {
+      "value": "Corvane Instruments Ltd",
+      "evidence": "Collection: Corvane Instruments Ltd, Leeds LS11, UK"
+    },
+    "contact_name": {
+      "value": "Priya Nandakumar",
+      "evidence": "Priya Nandakumar\nSupply Chain Manager"
+    },
+    "contact_email": {
+      "value": "priya.n@corvane-instruments.example",
+      "evidence": "From: Priya Nandakumar <priya.n@corvane-instruments.example>"
+    },
+    "origin": {
+      "value": "Leeds LS11, UK",
+      "evidence": "Leeds LS11, UK"
+    },
+    "destination": {
+      "value": "Mississauga, Ontario (Toronto Pearson YYZ)",
+      "evidence": "Delivery: our distributor in Mississauga, Ontario (Toronto Pearson YYZ is fine)"
+    },
+    "mode": {
+      "value": "air",
+      "evidence": "Could Bramblegate quote air freight for us please?"
+    },
+    "incoterm": {
+      "value": "DAP",
+      "evidence": "Terms: DAP Mississauga"
+    },
+    "cargo_description": {
+      "value": "Laboratory analysers in wooden crates",
+      "evidence": "laboratory analysers in 3 wooden crates"
+    },
+    "pieces": {
+      "value": 3,
+      "evidence": "3 wooden crates"
+    },
+    "gross_weight": {
+      "value": "1,850 kg",
+      "kg": 1850,
+      "evidence": "gross weight is 1,850 kg, not 1,580 kg as I wrote"
+    },
+    "volume": {
+      "value": "3 wooden crates, each 140 x 90 x 110 cm",
+      "cbm": 4.158,
+      "evidence": "3 wooden crates, each 140 x 90 x 110 cm"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-04",
+      "evidence": "Ready for collection 4 December."
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [
+      {
+        "kind": "insurance",
+        "detail": "Cargo insurance to be included in the quote",
+        "evidence": "Please include cargo insurance."
+      }
+    ],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "Air freight from Leeds, UK to Mississauga, Ontario (via Toronto Pearson YYZ): 3 crates of laboratory analysers",
+        "evidence": "Cargo: laboratory analysers in 3 wooden crates, each 140 x 90 x 110 cm"
+      }
+    ],
+    "conflicts": [
+      {
+        "field": "gross_weight",
+        "detail": "The first email gave 1,580 kg. A later email corrected it to 1,850 kg.",
+        "evidence": [
+          "Gross weight: 1,580 kg",
+          "gross weight is 1,850 kg, not 1,580 kg as I wrote"
+        ]
+      }
+    ]
+  }
+}

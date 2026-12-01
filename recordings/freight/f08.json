@@ -1,0 +1,107 @@
+{
+  "email_id": "f08",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:37Z",
+    "duration_ms": 10371,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1386,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "6253c329c1b030db084e2f326bc0be76ccfaf2b4674dcc4b855fd8a5b6f092ff"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Can you give me a price for one pallet by truck"
+    },
+    "shipper_company": {
+      "value": "Verfhuis Molenkade",
+      "evidence": "Verfhuis Molenkade"
+    },
+    "contact_name": {
+      "value": "Sanne Kuipers",
+      "evidence": "Sanne Kuipers"
+    },
+    "contact_email": {
+      "value": "inkoop@verfhuis-molenkade.example",
+      "evidence": "inkoop@verfhuis-molenkade.example"
+    },
+    "origin": {
+      "value": "Utrecht, Netherlands",
+      "evidence": "from our shop in Utrecht (NL)"
+    },
+    "destination": {
+      "value": "Oslo, Norway",
+      "evidence": "a customer in Oslo, Norway"
+    },
+    "mode": {
+      "value": "road",
+      "evidence": "by truck"
+    },
+    "incoterm": {
+      "value": null,
+      "evidence": null
+    },
+    "cargo_description": {
+      "value": "Spray paint in aerosol cans",
+      "evidence": "It is spray paint in aerosol cans"
+    },
+    "pieces": {
+      "value": 1,
+      "evidence": "one pallet"
+    },
+    "gross_weight": {
+      "value": "about 380 kg",
+      "kg": 380,
+      "evidence": "about 380 kg"
+    },
+    "volume": {
+      "value": "120x80x100 cm",
+      "cbm": 0.96,
+      "evidence": "120x80x100 cm"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-07",
+      "evidence": "Ready from Monday 7 December."
+    },
+    "dangerous_goods": {
+      "value": "yes",
+      "evidence": "I think it counts as dangerous goods"
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [
+      {
+        "kind": "customs_clearance",
+        "detail": "Export and import customs clearance (Norway outside EU)",
+        "evidence": "please include the export and import customs"
+      }
+    ],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "Utrecht (NL) to Oslo (Norway) by truck, 1 pallet aerosol spray paint, ~380 kg",
+        "evidence": "one pallet by truck from our shop in Utrecht (NL) to a customer in Oslo, Norway"
+      }
+    ],
+    "conflicts": []
+  }
+}

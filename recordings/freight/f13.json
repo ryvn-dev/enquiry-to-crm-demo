@@ -1,0 +1,96 @@
+{
+  "email_id": "f13",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:54Z",
+    "duration_ms": 8078,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 987,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "be46f4558062c96dfad6ad4cce7eb2fedd812b8ea28d220d62b6a96e55d6f56a"
+  },
+  "output": {
+    "email_type": {
+      "value": "newsletter",
+      "evidence": "HARBOUR PULSE WEEKLY - Issue 212"
+    },
+    "shipper_company": {
+      "value": null,
+      "evidence": null
+    },
+    "contact_name": {
+      "value": null,
+      "evidence": null
+    },
+    "contact_email": {
+      "value": "newsletter@harbourpulse-weekly.example",
+      "evidence": "newsletter@harbourpulse-weekly.example"
+    },
+    "origin": {
+      "value": null,
+      "evidence": null
+    },
+    "destination": {
+      "value": null,
+      "evidence": null
+    },
+    "mode": {
+      "value": null,
+      "evidence": null
+    },
+    "incoterm": {
+      "value": null,
+      "evidence": null
+    },
+    "cargo_description": {
+      "value": null,
+      "evidence": null
+    },
+    "pieces": {
+      "value": null,
+      "evidence": null
+    },
+    "gross_weight": {
+      "value": null,
+      "kg": null,
+      "evidence": null
+    },
+    "volume": {
+      "value": null,
+      "cbm": null,
+      "evidence": null
+    },
+    "cargo_ready_date": {
+      "value": null,
+      "evidence": null
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [],
+    "conflicts": []
+  }
+}

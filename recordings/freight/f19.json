@@ -1,0 +1,101 @@
+{
+  "email_id": "f19",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:12Z",
+    "duration_ms": 9074,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1271,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "2212b391828ea7b7503af577982c7a533b4948d57f65228f11589552d7b0144a"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "would like to get your LCL rate"
+    },
+    "shipper_company": {
+      "value": "Saigon Rattan Craft Co., Ltd",
+      "evidence": "Our company Saigon Rattan Craft Co., Ltd"
+    },
+    "contact_name": {
+      "value": "Nguyen Thi Thu Ha",
+      "evidence": "From: Nguyen Thi Thu Ha"
+    },
+    "contact_email": {
+      "value": "sales2@saigonrattan.example",
+      "evidence": "sales2@saigonrattan.example"
+    },
+    "origin": {
+      "value": "Ho Chi Minh City (VNSGN), Vietnam",
+      "evidence": "POL: Ho Chi Minh City (VNSGN)"
+    },
+    "destination": {
+      "value": "Felixstowe (GBFXT), United Kingdom",
+      "evidence": "POD: Felixstowe (GBFXT)"
+    },
+    "mode": {
+      "value": "sea_lcl",
+      "evidence": "would like to get your LCL rate"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "evidence": "Term: FOB HCMC"
+    },
+    "cargo_description": {
+      "value": "Rattan chairs and baskets",
+      "evidence": "Goods: rattan chairs and baskets"
+    },
+    "pieces": {
+      "value": 26,
+      "evidence": "26 packages"
+    },
+    "gross_weight": {
+      "value": null,
+      "kg": null,
+      "evidence": null
+    },
+    "volume": {
+      "value": "14 CBM",
+      "cbm": 14,
+      "evidence": "Volume: 14 CBM"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-18",
+      "evidence": "Cargo ready: 18 Dec"
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "LCL Ho Chi Minh City (VNSGN) to Felixstowe (GBFXT), 26 packages rattan chairs and baskets, 14 CBM",
+        "evidence": "Goods: rattan chairs and baskets, 26 packages"
+      }
+    ],
+    "conflicts": []
+  }
+}

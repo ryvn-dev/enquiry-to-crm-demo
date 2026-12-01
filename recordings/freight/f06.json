@@ -1,0 +1,107 @@
+{
+  "email_id": "f06",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:27Z",
+    "duration_ms": 8777,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1177,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "bc203b4b6cbdfba01a0b1200aa0c9b55284c3eea89115766a64af2d2b20f3bdb"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Could you send a road freight price?"
+    },
+    "shipper_company": {
+      "value": "Hollins Outdoor Ltd",
+      "evidence": "Hollins Outdoor Ltd"
+    },
+    "contact_name": {
+      "value": "Callum Ferrier",
+      "evidence": "Callum Ferrier"
+    },
+    "contact_email": {
+      "value": "callum.ferrier@hollinsoutdoor.example",
+      "evidence": "callum.ferrier@hollinsoutdoor.example"
+    },
+    "origin": {
+      "value": "Rotterdam, Netherlands",
+      "evidence": "warehouse in Rotterdam, Netherlands"
+    },
+    "destination": {
+      "value": "Dublin, Ireland",
+      "evidence": "our shop in Dublin, Ireland"
+    },
+    "mode": {
+      "value": "road",
+      "evidence": "Could you send a road freight price?"
+    },
+    "incoterm": {
+      "value": "EXW",
+      "evidence": "We buy EXW from the supplier."
+    },
+    "cargo_description": {
+      "value": "Camping furniture (folding chairs and tables)",
+      "evidence": "camping furniture (folding chairs and tables)"
+    },
+    "pieces": {
+      "value": 6,
+      "evidence": "6 pallets of camping furniture"
+    },
+    "gross_weight": {
+      "value": "2,100 kg in total",
+      "kg": 2100,
+      "evidence": "2,100 kg in total"
+    },
+    "volume": {
+      "value": "Pallets are 120 x 100 x 110 cm each",
+      "cbm": 7.92,
+      "evidence": "Pallets are 120 x 100 x 110 cm each"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-03",
+      "evidence": "Goods can be collected from 3 December."
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [
+      {
+        "kind": "liftgate",
+        "detail": "Tail-lift truck needed for delivery; shop has no forklift",
+        "evidence": "we need a tail-lift truck for delivery"
+      }
+    ],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "Rotterdam, Netherlands to Dublin, Ireland by road: 6 pallets of camping furniture, 2,100 kg",
+        "evidence": "6 pallets of camping furniture (folding chairs and tables) at our supplier's warehouse in Rotterdam, Netherlands"
+      }
+    ],
+    "conflicts": []
+  }
+}

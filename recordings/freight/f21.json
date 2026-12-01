@@ -1,0 +1,117 @@
+{
+  "email_id": "f21",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:16Z",
+    "duration_ms": 12485,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1668,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "ce67093846abb5a633d6df0f59c9d7093cdb4329df91f4def3e7f146922cd2bd"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "We need a quotation for a temperature-controlled air shipment"
+    },
+    "shipper_company": {
+      "value": "Alpenquell Biologics AG",
+      "evidence": "Alpenquell Biologics AG"
+    },
+    "contact_name": {
+      "value": "Reto Imfeld",
+      "evidence": "Reto Imfeld"
+    },
+    "contact_email": {
+      "value": "reto.imfeld@alpenquell-bio.example",
+      "evidence": "reto.imfeld@alpenquell-bio.example"
+    },
+    "origin": {
+      "value": "Basel (BSL)",
+      "evidence": "Basel (BSL)"
+    },
+    "destination": {
+      "value": "Singapore (SIN)",
+      "evidence": "Singapore (SIN)"
+    },
+    "mode": {
+      "value": "air",
+      "evidence": "temperature-controlled air shipment"
+    },
+    "incoterm": {
+      "value": "CIP",
+      "evidence": "Incoterm CIP Singapore"
+    },
+    "cargo_description": {
+      "value": "Diagnostic reagents, temperature-controlled",
+      "evidence": "Diagnostic reagents"
+    },
+    "pieces": {
+      "value": 4,
+      "evidence": "4 pallets"
+    },
+    "gross_weight": {
+      "value": "350 kg each, total 1,400 kg",
+      "kg": 1400,
+      "evidence": "4 pallets, 350 kg each, total 1,400 kg"
+    },
+    "volume": {
+      "value": "4 pallets 120x80x110 cm per pallet",
+      "cbm": 4.224,
+      "evidence": "120x80x110 cm per pallet"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-08",
+      "evidence": "Ready for pick-up in Allschwil on 8 December"
+    },
+    "dangerous_goods": {
+      "value": "no",
+      "evidence": "Not DG"
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [
+      {
+        "kind": "temperature_control",
+        "detail": "Keep at +2 to +8 °C throughout, active container or equivalent",
+        "evidence": "to be kept at +2 to +8 °C throughout, active container or equivalent"
+      },
+      {
+        "kind": "insurance",
+        "detail": "Insurance cover required (CIP)",
+        "evidence": "insurance cover required"
+      },
+      {
+        "kind": "other",
+        "detail": "Pick-up in Allschwil",
+        "evidence": "Ready for pick-up in Allschwil"
+      }
+    ],
+    "reply_by": {
+      "value": "2026-11-27",
+      "evidence": "Please send your offer by Friday 27 November."
+    },
+    "shipments": [
+      {
+        "summary": "Basel (BSL, pickup Allschwil) to Singapore (SIN), 4 pallets diagnostic reagents at +2 to +8 °C by air",
+        "evidence": "temperature-controlled air shipment, Basel (BSL) to Singapore (SIN)"
+      }
+    ],
+    "conflicts": []
+  }
+}

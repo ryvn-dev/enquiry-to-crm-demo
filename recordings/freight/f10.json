@@ -1,0 +1,115 @@
+{
+  "email_id": "f10",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:39Z",
+    "duration_ms": 11490,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1580,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "b4efc52179c69f308def6c5900f99ac6f23add25bcf9c2dc60a943ef9a217fb3"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "would like FOB rates on the following"
+    },
+    "shipper_company": {
+      "value": "Nordvik Marine AS",
+      "evidence": "Nordvik Marine AS"
+    },
+    "contact_name": {
+      "value": "Henrik Aaland",
+      "evidence": "Henrik Aaland"
+    },
+    "contact_email": {
+      "value": "henrik.aaland@nordvikmarine.example",
+      "evidence": "henrik.aaland@nordvikmarine.example"
+    },
+    "origin": {
+      "value": "Busan, KRPUS, South Korea",
+      "evidence": "Busan, KRPUS"
+    },
+    "destination": {
+      "value": "Bergen, NOBGO, Norway",
+      "evidence": "Bergen, NOBGO"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "evidence": "1x40'HC"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "evidence": "FOB rates"
+    },
+    "cargo_description": {
+      "value": "Marine deck equipment",
+      "evidence": "marine deck equipment"
+    },
+    "pieces": {
+      "value": null,
+      "evidence": null
+    },
+    "gross_weight": {
+      "value": "approx. 21,000 kg",
+      "kg": 21000,
+      "evidence": "approx. 21,000 kg"
+    },
+    "volume": {
+      "value": null,
+      "cbm": null,
+      "evidence": null
+    },
+    "cargo_ready_date": {
+      "value": "mid-January",
+      "evidence": "All cargo ready mid-January"
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [
+      {
+        "kind": "other",
+        "detail": "Quote to include destination charges in addition to ocean freight",
+        "evidence": "Please quote ocean freight plus destination charges"
+      }
+    ],
+    "reply_by": {
+      "value": "2026-12-11",
+      "evidence": "reply by Friday 11 December"
+    },
+    "shipments": [
+      {
+        "summary": "Busan (KRPUS) to Bergen (NOBGO), 1x40'HC marine deck equipment, approx. 21,000 kg",
+        "evidence": "Busan, KRPUS to Bergen, NOBGO - 1x40'HC, marine deck equipment, approx. 21,000 kg"
+      },
+      {
+        "summary": "Shanghai (CNSHA) to Bergen (NOBGO), 1x20'GP steel mooring chain, 14,200 kg",
+        "evidence": "Shanghai, CNSHA to Bergen, NOBGO - 1x20'GP, steel mooring chain, 14,200 kg"
+      },
+      {
+        "summary": "Ho Chi Minh City (VNSGN) to Oslo (NOOSL), 1x40'HC workwear and safety boots, 9,800 kg",
+        "evidence": "Ho Chi Minh City, VNSGN to Oslo, NOOSL - 1x40'HC, workwear and safety boots, 9,800 kg"
+      }
+    ],
+    "conflicts": []
+  }
+}

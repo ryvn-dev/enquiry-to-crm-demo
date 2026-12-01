@@ -1,0 +1,101 @@
+{
+  "email_id": "f22",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:22Z",
+    "duration_ms": 10787,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1413,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "23674ba01c203dd9a0a9978fe79a92008e5a622cebef3e7e641dab3b11bea176"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "We would like an air freight quote"
+    },
+    "shipper_company": {
+      "value": "Textiles Cempasúchil S.A. de C.V.",
+      "evidence": "Textiles Cempasúchil S.A. de C.V."
+    },
+    "contact_name": {
+      "value": "Ximena Arreola",
+      "evidence": "Ximena Arreola"
+    },
+    "contact_email": {
+      "value": "ximena.arreola@textilescempasuchil.example",
+      "evidence": "ximena.arreola@textilescempasuchil.example"
+    },
+    "origin": {
+      "value": "Guadalajara (GDL), Mexico",
+      "evidence": "Guadalajara (GDL), Mexico"
+    },
+    "destination": {
+      "value": "Frankfurt (FRA), Germany",
+      "evidence": "Frankfurt (FRA), Germany"
+    },
+    "mode": {
+      "value": "air",
+      "evidence": "air freight quote"
+    },
+    "incoterm": {
+      "value": "CPT",
+      "evidence": "Incoterm CPT Frankfurt"
+    },
+    "cargo_description": {
+      "value": "Embroidered table linen",
+      "evidence": "embroidered table linen"
+    },
+    "pieces": {
+      "value": 3,
+      "evidence": "3 boxes"
+    },
+    "gross_weight": {
+      "value": "154 lbs (70 kg)",
+      "kg": 69.9,
+      "evidence": "Total weight 154 lbs (70 kg)"
+    },
+    "volume": {
+      "value": "3 boxes of embroidered table linen, 24 x 20 x 18 inches each",
+      "cbm": 0.425,
+      "evidence": "3 boxes of embroidered table linen, 24 x 20 x 18 inches each"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-02",
+      "evidence": "Ready on December 2"
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": "2026-11-30",
+      "evidence": "please reply by November 30"
+    },
+    "shipments": [
+      {
+        "summary": "Guadalajara (GDL), Mexico to Frankfurt (FRA), Germany by air: 3 boxes of embroidered table linen",
+        "evidence": "We would like an air freight quote from Guadalajara (GDL), Mexico to Frankfurt (FRA), Germany."
+      }
+    ],
+    "conflicts": []
+  }
+}

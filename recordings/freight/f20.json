@@ -1,0 +1,112 @@
+{
+  "email_id": "f20",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:12Z",
+    "duration_ms": 12043,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1613,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "3e3179d0baca8f1c0c81f37759e339dd1829d249321917df23f6c32ffe1c839f"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Could you please quote LCL from Le Havre (FRLEH) to New York (USNYC)"
+    },
+    "shipper_company": {
+      "value": "Vauclair Cosmétiques SAS",
+      "evidence": "Vauclair Cosmétiques SAS"
+    },
+    "contact_name": {
+      "value": "Elodie Marchand",
+      "evidence": "Elodie Marchand"
+    },
+    "contact_email": {
+      "value": "e.marchand@vauclair-cosmetiques.example",
+      "evidence": "e.marchand@vauclair-cosmetiques.example"
+    },
+    "origin": {
+      "value": "Le Havre (FRLEH), France",
+      "evidence": "Le Havre (FRLEH)"
+    },
+    "destination": {
+      "value": "Secaucus, NJ, United States (via New York USNYC)",
+      "evidence": "delivered to our distributor's warehouse in Secaucus, NJ"
+    },
+    "mode": {
+      "value": "sea_lcl",
+      "evidence": "quote LCL"
+    },
+    "incoterm": {
+      "value": "DAP",
+      "evidence": "Incoterm DAP Secaucus"
+    },
+    "cargo_description": {
+      "value": "Shampoo and conditioner in plastic bottles",
+      "evidence": "shampoo and conditioner in plastic bottles"
+    },
+    "pieces": {
+      "value": 8,
+      "evidence": "8 pallets"
+    },
+    "gross_weight": {
+      "value": "1,840 kg gross",
+      "kg": 1840,
+      "evidence": "1,840 kg gross"
+    },
+    "volume": {
+      "value": "5.6 cbm",
+      "cbm": 5.6,
+      "evidence": "5.6 cbm"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-11",
+      "evidence": "Cargo ready 11 December."
+    },
+    "dangerous_goods": {
+      "value": "no",
+      "evidence": "non-hazardous, no aerosols"
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [
+      {
+        "kind": "customs_clearance",
+        "detail": "US customs clearance",
+        "evidence": "Please include US customs clearance"
+      },
+      {
+        "kind": "insurance",
+        "detail": "Cargo insurance, value EUR 42,000",
+        "evidence": "cargo insurance (value EUR 42,000)"
+      }
+    ],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "LCL Le Havre (FRLEH) to New York (USNYC), delivered Secaucus NJ; 8 pallets shampoo/conditioner",
+        "evidence": "Could you please quote LCL from Le Havre (FRLEH) to New York (USNYC), delivered to our distributor's warehouse in Secaucus, NJ."
+      }
+    ],
+    "conflicts": []
+  }
+}

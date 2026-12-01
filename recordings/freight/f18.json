@@ -1,0 +1,101 @@
+{
+  "email_id": "f18",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:06Z",
+    "duration_ms": 9074,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1215,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "29a8a16fd1abab80e7990dcdd870fb29cc1ea814c199aba346193528b46c307a"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Could you give me an indication of the rates in the meantime?"
+    },
+    "shipper_company": {
+      "value": "Tessiture Arcadia S.p.A.",
+      "evidence": "Tessiture Arcadia S.p.A."
+    },
+    "contact_name": {
+      "value": "Lorenzo Fabbri",
+      "evidence": "Lorenzo Fabbri"
+    },
+    "contact_email": {
+      "value": "lorenzo.fabbri@tessiturearcadia.example",
+      "evidence": "lorenzo.fabbri@tessiturearcadia.example"
+    },
+    "origin": {
+      "value": "Milan Malpensa (MXP)",
+      "evidence": "from Milan Malpensa (MXP)"
+    },
+    "destination": {
+      "value": null,
+      "evidence": null
+    },
+    "mode": {
+      "value": "air",
+      "evidence": "we are preparing an air shipment"
+    },
+    "incoterm": {
+      "value": "FCA",
+      "evidence": "FCA Como"
+    },
+    "cargo_description": {
+      "value": "Silk fabric rolls",
+      "evidence": "silk fabric rolls"
+    },
+    "pieces": {
+      "value": 5,
+      "evidence": "5 cartons"
+    },
+    "gross_weight": {
+      "value": "120 kg",
+      "kg": 120,
+      "evidence": "120 kg"
+    },
+    "volume": {
+      "value": "0.9 cbm",
+      "cbm": 0.9,
+      "evidence": "0.9 cbm"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-10",
+      "evidence": "Cargo will be ready on 10 December."
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "Air freight from Milan Malpensa (MXP) to a destination not yet confirmed (probably the Middle East): 5 cartons of silk fabric rolls, 120 kg, 0.9 cbm",
+        "evidence": "an air shipment of silk fabric rolls from Milan Malpensa (MXP), 5 cartons, 120 kg, 0.9 cbm, FCA Como"
+      }
+    ],
+    "conflicts": []
+  }
+}

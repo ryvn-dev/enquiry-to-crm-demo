@@ -1,0 +1,112 @@
+{
+  "email_id": "f09",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:39Z",
+    "duration_ms": 14136,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1815,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "dbda2b72ed7ad7d06339d0544387db6cdc1379f53a31b67372e1818cee926e50"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Need air freight rate HKG to SYD for a new customer order."
+    },
+    "shipper_company": {
+      "value": "Sound Pebble Trading Ltd",
+      "evidence": "Sound Pebble Trading Ltd"
+    },
+    "contact_name": {
+      "value": "Kelvin Ip",
+      "evidence": "Kelvin Ip"
+    },
+    "contact_email": {
+      "value": "kelvin@soundpebble.example",
+      "evidence": "kelvin@soundpebble.example"
+    },
+    "origin": {
+      "value": "HKG",
+      "evidence": "air freight rate HKG to SYD"
+    },
+    "destination": {
+      "value": "SYD, door delivery to warehouse in Alexandria NSW",
+      "evidence": "door delivery to warehouse in Alexandria NSW"
+    },
+    "mode": {
+      "value": "air",
+      "evidence": "Need air freight rate"
+    },
+    "incoterm": {
+      "value": "DDP",
+      "evidence": "DDP Sydney"
+    },
+    "cargo_description": {
+      "value": "Portable bluetooth speakers with built-in rechargeable battery",
+      "evidence": "portable bluetooth speakers (rechargeable battery built in)"
+    },
+    "pieces": {
+      "value": 22,
+      "evidence": "22 cartons portable bluetooth speakers"
+    },
+    "gross_weight": {
+      "value": "Each carton 45x35x30cm, 9.5kg",
+      "kg": 209,
+      "evidence": "Each carton 45x35x30cm, 9.5kg"
+    },
+    "volume": {
+      "value": "Each carton 45x35x30cm",
+      "cbm": 1.04,
+      "evidence": "Each carton 45x35x30cm"
+    },
+    "cargo_ready_date": {
+      "value": "next Tuesday",
+      "evidence": "Ready next Tuesday"
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [
+      {
+        "kind": "customs_clearance",
+        "detail": "Forwarder to handle import customs clearance and duties (DDP)",
+        "evidence": "you handle customs and duties"
+      },
+      {
+        "kind": "other",
+        "detail": "Door delivery to warehouse in Alexandria NSW",
+        "evidence": "door delivery to warehouse in Alexandria NSW"
+      }
+    ],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "Air freight HKG to SYD (door Alexandria NSW), 22 cartons bluetooth speakers, DDP",
+        "evidence": "Need air freight rate HKG to SYD for a new customer order."
+      }
+    ],
+    "conflicts": []
+  }
+}

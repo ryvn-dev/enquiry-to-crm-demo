@@ -1,0 +1,101 @@
+{
+  "email_id": "f07",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:27Z",
+    "duration_ms": 10239,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1370,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "9334a48c06a7fc8368c9d7d6a759fd4dbafcc91ebf6a80638097ba612851eac4"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Please kindly quote air freight from Shenzhen to Warsaw (WAW), Poland."
+    },
+    "shipper_company": {
+      "value": "Ferrolux Technology (Shenzhen) Co., Ltd.",
+      "evidence": "Ferrolux Technology (Shenzhen) Co., Ltd."
+    },
+    "contact_name": {
+      "value": "Zhou Mingxuan",
+      "evidence": "Zhou Mingxuan"
+    },
+    "contact_email": {
+      "value": "zhou.mx@ferrolux-tech.example",
+      "evidence": "zhou.mx@ferrolux-tech.example"
+    },
+    "origin": {
+      "value": "Shenzhen",
+      "evidence": "air freight from Shenzhen"
+    },
+    "destination": {
+      "value": "Warsaw (WAW), Poland",
+      "evidence": "Warsaw (WAW), Poland"
+    },
+    "mode": {
+      "value": "air",
+      "evidence": "Please kindly quote air freight"
+    },
+    "incoterm": {
+      "value": "EXW",
+      "evidence": "Incoterm: EXW Shenzhen"
+    },
+    "cargo_description": {
+      "value": "Handheld barcode scanners with lithium-ion batteries",
+      "evidence": "handheld barcode scanners, lithium ion batteries contained in equipment"
+    },
+    "pieces": {
+      "value": 4,
+      "evidence": "4 cartons"
+    },
+    "gross_weight": {
+      "value": "total 215kgs",
+      "kg": 215,
+      "evidence": "total 215kgs"
+    },
+    "volume": {
+      "value": "4 cartons, each 50*40*35cm",
+      "cbm": 0.28,
+      "evidence": "4 cartons, each 50*40*35cm"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-01",
+      "evidence": "Cargo ready: Dec 1st"
+    },
+    "dangerous_goods": {
+      "value": "yes",
+      "evidence": "UN3481, Class 9, PI 967"
+    },
+    "dg_class": {
+      "value": "UN3481, Class 9",
+      "evidence": "UN3481, Class 9"
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "Air freight Shenzhen to Warsaw (WAW), Poland: 4 cartons barcode scanners with Li-ion batteries, 215 kg",
+        "evidence": "Please kindly quote air freight from Shenzhen to Warsaw (WAW), Poland."
+      }
+    ],
+    "conflicts": []
+  }
+}

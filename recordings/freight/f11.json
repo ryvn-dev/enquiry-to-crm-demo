@@ -1,0 +1,96 @@
+{
+  "email_id": "f11",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:48Z",
+    "duration_ms": 7194,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 982,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "bef7fdcfecc1d6b802b4b9e1a05230d7b5bdf019d7a31a721bdee9a1ee300afe"
+  },
+  "output": {
+    "email_type": {
+      "value": "existing_shipment",
+      "evidence": "Could you please tell me the status of our booking BGF-26-11873"
+    },
+    "shipper_company": {
+      "value": "Pellmore Appliances Sp. z o.o.",
+      "evidence": "Pellmore Appliances Sp. z o.o."
+    },
+    "contact_name": {
+      "value": "Dorota Wasik",
+      "evidence": "Dorota Wasik"
+    },
+    "contact_email": {
+      "value": "d.wasik@pellmore-appliances.example",
+      "evidence": "d.wasik@pellmore-appliances.example"
+    },
+    "origin": {
+      "value": "Gdynia",
+      "evidence": "Gdynia to Felixstowe"
+    },
+    "destination": {
+      "value": "Felixstowe",
+      "evidence": "Gdynia to Felixstowe"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "evidence": "2x40'HC"
+    },
+    "incoterm": {
+      "value": null,
+      "evidence": null
+    },
+    "cargo_description": {
+      "value": "Dishwashers",
+      "evidence": "dishwashers"
+    },
+    "pieces": {
+      "value": null,
+      "evidence": null
+    },
+    "gross_weight": {
+      "value": null,
+      "kg": null,
+      "evidence": null
+    },
+    "volume": {
+      "value": null,
+      "cbm": null,
+      "evidence": null
+    },
+    "cargo_ready_date": {
+      "value": null,
+      "evidence": null
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [],
+    "conflicts": []
+  }
+}

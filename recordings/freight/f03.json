@@ -1,0 +1,107 @@
+{
+  "email_id": "f03",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:16Z",
+    "duration_ms": 10917,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1399,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "2ca4d073edf1f88cd6d61bf489d1dbe2429c1cca4492a65d6a2fc743559cfcfd"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Looking for an LTL rate please."
+    },
+    "shipper_company": {
+      "value": "Pettibone Candle Co.",
+      "evidence": "Pettibone Candle Co."
+    },
+    "contact_name": {
+      "value": "Rhonda Pettibone",
+      "evidence": "Rhonda Pettibone"
+    },
+    "contact_email": {
+      "value": "rhonda@pettibonecandle.example",
+      "evidence": "rhonda@pettibonecandle.example"
+    },
+    "origin": {
+      "value": "Columbus, OH 43215",
+      "evidence": "Pickup: our shop in Columbus, OH 43215"
+    },
+    "destination": {
+      "value": "Raleigh, NC 27601",
+      "evidence": "Deliver to: Oak & Ember Home, Raleigh, NC 27601"
+    },
+    "mode": {
+      "value": "road",
+      "evidence": "Looking for an LTL rate please."
+    },
+    "incoterm": {
+      "value": null,
+      "evidence": null
+    },
+    "cargo_description": {
+      "value": "Candles in glass jars, shrink wrapped",
+      "evidence": "candles in glass jars, shrink wrapped"
+    },
+    "pieces": {
+      "value": 2,
+      "evidence": "2 pallets 48x40x50 in"
+    },
+    "gross_weight": {
+      "value": "1,350 lbs total",
+      "kg": 612.3,
+      "evidence": "1,350 lbs total"
+    },
+    "volume": {
+      "value": "2 pallets 48x40x50 in",
+      "cbm": 3.146,
+      "evidence": "2 pallets 48x40x50 in"
+    },
+    "cargo_ready_date": {
+      "value": "2026-11-30",
+      "evidence": "Pallets will be ready Monday Nov 30."
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [
+      {
+        "kind": "liftgate",
+        "detail": "Liftgate needed at delivery; retail store has no dock",
+        "evidence": "no dock - will need liftgate"
+      }
+    ],
+    "reply_by": {
+      "value": "end of day tomorrow",
+      "evidence": "Can you get back to me by end of day tomorrow?"
+    },
+    "shipments": [
+      {
+        "summary": "LTL from Columbus, OH to Raleigh, NC: 2 pallets of candles in glass jars, 1,350 lbs",
+        "evidence": "LTL quote - Columbus OH to Raleigh NC"
+      }
+    ],
+    "conflicts": []
+  }
+}

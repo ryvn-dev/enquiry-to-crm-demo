@@ -1,0 +1,101 @@
+{
+  "email_id": "f16",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:03Z",
+    "duration_ms": 8949,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1160,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "5aec0c9fb49c44c3e2c5cc28156caef1e37cf4a4836b478a20665cd653f192c5"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Can you send me a price ASAP?"
+    },
+    "shipper_company": {
+      "value": "Brennan Bikes Ltd",
+      "evidence": "Brennan Bikes Ltd"
+    },
+    "contact_name": {
+      "value": "Aoife Brennan",
+      "evidence": "Aoife Brennan"
+    },
+    "contact_email": {
+      "value": "aoife@brennanbikes.example",
+      "evidence": "aoife@brennanbikes.example"
+    },
+    "origin": {
+      "value": "Cork, Ireland",
+      "evidence": "our workshop in Cork, Ireland"
+    },
+    "destination": {
+      "value": "Lyon, France",
+      "evidence": "a shop in Lyon, France"
+    },
+    "mode": {
+      "value": "road",
+      "evidence": "by road"
+    },
+    "incoterm": {
+      "value": "DAP",
+      "evidence": "They're buying DAP Lyon"
+    },
+    "cargo_description": {
+      "value": "Bicycle frames and wheels",
+      "evidence": "1 pallet of bicycle frames and wheels"
+    },
+    "pieces": {
+      "value": 1,
+      "evidence": "1 pallet"
+    },
+    "gross_weight": {
+      "value": "290 kg",
+      "kg": 290,
+      "evidence": "290 kg"
+    },
+    "volume": {
+      "value": "120x80x160 cm",
+      "cbm": 1.536,
+      "evidence": "Pallet is 120x80x160 cm"
+    },
+    "cargo_ready_date": {
+      "value": "ASAP",
+      "evidence": "It's packed and ready to go ASAP."
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": "ASAP",
+      "evidence": "Can you send me a price ASAP?"
+    },
+    "shipments": [
+      {
+        "summary": "Cork, Ireland to Lyon, France by road: 1 pallet of bicycle frames and wheels, 290 kg",
+        "evidence": "1 pallet of bicycle frames and wheels from our workshop in Cork, Ireland to a shop in Lyon, France by road"
+      }
+    ],
+    "conflicts": []
+  }
+}

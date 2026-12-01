@@ -1,0 +1,101 @@
+{
+  "email_id": "f17",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:03Z",
+    "duration_ms": 8360,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1172,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "bac0d2d8f85eb09158925818a7422a99599c45ca5a82d966f73f5c42ab97f459"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Please quote one 20' container of prefinished hardwood flooring"
+    },
+    "shipper_company": {
+      "value": "Oakhurst Millwork Inc.",
+      "evidence": "Oakhurst Millwork Inc."
+    },
+    "contact_name": {
+      "value": "Garrett Lindqvist",
+      "evidence": "Garrett Lindqvist"
+    },
+    "contact_email": {
+      "value": "glindqvist@oakhurstmillwork.example",
+      "evidence": "glindqvist@oakhurstmillwork.example"
+    },
+    "origin": {
+      "value": "Savannah GA",
+      "evidence": "Savannah GA"
+    },
+    "destination": {
+      "value": "Antwerp, Belgium",
+      "evidence": "Antwerp, Belgium"
+    },
+    "mode": {
+      "value": "sea_fcl",
+      "evidence": "one 20' container"
+    },
+    "incoterm": {
+      "value": "CIF",
+      "evidence": "Terms are CIF Antwerp."
+    },
+    "cargo_description": {
+      "value": "Prefinished hardwood flooring",
+      "evidence": "prefinished hardwood flooring"
+    },
+    "pieces": {
+      "value": null,
+      "evidence": null
+    },
+    "gross_weight": {
+      "value": "approx. 12 tons",
+      "kg": null,
+      "evidence": "approx. 12 tons"
+    },
+    "volume": {
+      "value": null,
+      "cbm": null,
+      "evidence": null
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-15",
+      "evidence": "Cargo ready December 15."
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": "2026-12-04",
+      "evidence": "Would appreciate rates by Friday Dec 4."
+    },
+    "shipments": [
+      {
+        "summary": "Savannah GA to Antwerp, Belgium, 1 x 20' container of prefinished hardwood flooring",
+        "evidence": "Please quote one 20' container of prefinished hardwood flooring, approx. 12 tons, Savannah GA to Antwerp, Belgium."
+      }
+    ],
+    "conflicts": []
+  }
+}

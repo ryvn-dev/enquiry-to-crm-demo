@@ -1,0 +1,101 @@
+{
+  "email_id": "f24",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:29Z",
+    "duration_ms": 8437,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1159,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "9896230b1cb01366633f426fbab1ec3cd3e2d12649e420ccb51d0b4c8a9dffe5"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "Please quote road transport for 4 pallets of cork stoppers"
+    },
+    "shipper_company": {
+      "value": "Cortiça Lusa, Lda.",
+      "evidence": "Cortiça Lusa, Lda."
+    },
+    "contact_name": {
+      "value": "Rafael Monteiro",
+      "evidence": "Rafael Monteiro"
+    },
+    "contact_email": {
+      "value": "rafael.monteiro@corticalusa.example",
+      "evidence": "rafael.monteiro@corticalusa.example"
+    },
+    "origin": {
+      "value": "Santa Maria da Feira, Portugal",
+      "evidence": "from our factory in Santa Maria da Feira, Portugal"
+    },
+    "destination": {
+      "value": "Madrid, Spain",
+      "evidence": "to Madrid, Spain"
+    },
+    "mode": {
+      "value": "road",
+      "evidence": "Please quote road transport"
+    },
+    "incoterm": {
+      "value": "EXW",
+      "evidence": "EXW."
+    },
+    "cargo_description": {
+      "value": "Cork stoppers",
+      "evidence": "cork stoppers"
+    },
+    "pieces": {
+      "value": 4,
+      "evidence": "4 pallets"
+    },
+    "gross_weight": {
+      "value": "1,120 kg total",
+      "kg": 1120,
+      "evidence": "1,120 kg total"
+    },
+    "volume": {
+      "value": "4 pallets of cork stoppers, 120x80x180 cm each",
+      "cbm": 6.912,
+      "evidence": "4 pallets of cork stoppers, 120x80x180 cm each"
+    },
+    "cargo_ready_date": {
+      "value": "03/12",
+      "evidence": "Pick up date 03/12."
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "Santa Maria da Feira, Portugal to Madrid, Spain by road: 4 pallets cork stoppers, 1,120 kg",
+        "evidence": "Please quote road transport for 4 pallets of cork stoppers, 120x80x180 cm each, 1,120 kg total"
+      }
+    ],
+    "conflicts": []
+  }
+}

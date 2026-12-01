@@ -1,0 +1,101 @@
+{
+  "email_id": "f23",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:15:25Z",
+    "duration_ms": 9420,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1282,
+      "cache_read_input_tokens": 4924
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "585a498bc810cc395a4a617d0aa6fceef990315355e12880b409b25a330acfa1"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "need an LCL quote from Bristol to Jebel Ali"
+    },
+    "shipper_company": {
+      "value": "Fernwood Tea Merchants",
+      "evidence": "Fernwood Tea Merchants"
+    },
+    "contact_name": {
+      "value": "Imogen Thackeray",
+      "evidence": "Imogen Thackeray"
+    },
+    "contact_email": {
+      "value": "imogen@fernwoodtea.example",
+      "evidence": "imogen@fernwoodtea.example"
+    },
+    "origin": {
+      "value": "Bristol",
+      "evidence": "Cargo ready Wednesday 9 December from our warehouse in Bristol"
+    },
+    "destination": {
+      "value": "Jebel Ali",
+      "evidence": "from Bristol to Jebel Ali"
+    },
+    "mode": {
+      "value": "sea_lcl",
+      "evidence": "need an LCL quote"
+    },
+    "incoterm": {
+      "value": "DDU",
+      "evidence": "delivered DDU"
+    },
+    "cargo_description": {
+      "value": "Loose-leaf tea",
+      "evidence": "10 cartons of loose-leaf tea"
+    },
+    "pieces": {
+      "value": 10,
+      "evidence": "10 cartons"
+    },
+    "gross_weight": {
+      "value": "310 kg",
+      "kg": 310,
+      "evidence": "310 kg"
+    },
+    "volume": {
+      "value": "1.8 cbm in total",
+      "cbm": 1.8,
+      "evidence": "1.8 cbm in total"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-09",
+      "evidence": "Cargo ready Wednesday 9 December"
+    },
+    "dangerous_goods": {
+      "value": null,
+      "evidence": null
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": null,
+      "evidence": null
+    },
+    "shipments": [
+      {
+        "summary": "Bristol to Jebel Ali (Dubai), LCL, 10 cartons loose-leaf tea, 310 kg, 1.8 cbm",
+        "evidence": "10 cartons of loose-leaf tea, 310 kg, 1.8 cbm in total."
+      }
+    ],
+    "conflicts": []
+  }
+}

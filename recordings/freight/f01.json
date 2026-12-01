@@ -1,0 +1,101 @@
+{
+  "email_id": "f01",
+  "produced": {
+    "how": "Claude Code CLI 2.1.323 in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path",
+    "tool": "claude -p --system-prompt <FREIGHT_SYSTEM_PROMPT> --json-schema <FREIGHT_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+    "tool_version": "2.1.323",
+    "model_requested": "claude-opus-5-5",
+    "models_reported": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "at": "2026-12-01T08:14:02Z",
+    "duration_ms": 9388,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 1300,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "fingerprint": {
+    "prompt_sha256": "5844c49cfd736f58666b4ca5f8a7cbf965cc4cb57383cba787e15085f6b41acb",
+    "schema_sha256": "4eade45175e4250701a5cc03edb665c8b9fefbbc82cf0a87df2edce31548896f",
+    "user_message_sha256": "352547ce2d75e3aabb663ae1696ecaccc4dff5ca36db15fb43d9a94a6df5fbf3"
+  },
+  "output": {
+    "email_type": {
+      "value": "quote_request",
+      "evidence": "please quote air freight for the following shipment"
+    },
+    "shipper_company": {
+      "value": "Feldkamp Antriebstechnik GmbH",
+      "evidence": "Pick-up: Feldkamp Antriebstechnik GmbH"
+    },
+    "contact_name": {
+      "value": "Katrin Vollmer",
+      "evidence": "Katrin Vollmer\nLogistik / Versand"
+    },
+    "contact_email": {
+      "value": "k.vollmer@feldkamp-antriebe.example",
+      "evidence": "k.vollmer@feldkamp-antriebe.example"
+    },
+    "origin": {
+      "value": "Stuttgart, Germany",
+      "evidence": "Industriestraße 14, Stuttgart, Germany"
+    },
+    "destination": {
+      "value": "Chicago O'Hare (ORD), USA",
+      "evidence": "Delivery: Chicago O'Hare (ORD), USA"
+    },
+    "mode": {
+      "value": "air",
+      "evidence": "please quote air freight"
+    },
+    "incoterm": {
+      "value": "FCA",
+      "evidence": "Incoterm: FCA Stuttgart"
+    },
+    "cargo_description": {
+      "value": "Gearbox spare parts (bearings, seals, shafts)",
+      "evidence": "Goods: gearbox spare parts (bearings, seals, shafts)"
+    },
+    "pieces": {
+      "value": 3,
+      "evidence": "3 cartons 60x40x40 cm each"
+    },
+    "gross_weight": {
+      "value": "86 kg",
+      "kg": 86,
+      "evidence": "Gross weight: 86 kg"
+    },
+    "volume": {
+      "value": "3 cartons 60x40x40 cm each",
+      "cbm": 0.288,
+      "evidence": "3 cartons 60x40x40 cm each"
+    },
+    "cargo_ready_date": {
+      "value": "2026-12-02",
+      "evidence": "Cargo ready: 2 December 2026"
+    },
+    "dangerous_goods": {
+      "value": "no",
+      "evidence": "Not dangerous goods."
+    },
+    "dg_class": {
+      "value": null,
+      "evidence": null
+    },
+    "special_requirements": [],
+    "reply_by": {
+      "value": "2026-11-27",
+      "evidence": "We would need your offer by 27 November please"
+    },
+    "shipments": [
+      {
+        "summary": "Stuttgart, Germany to Chicago O'Hare (ORD), USA by air: 3 cartons gearbox spare parts, 86 kg",
+        "evidence": "please quote air freight for the following shipment"
+      }
+    ],
+    "conflicts": []
+  }
+}
