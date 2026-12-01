@@ -6,18 +6,21 @@
 // written by hand.
 //
 // Usage: npm run record -- e01 e02 ...      (or --all)
+//        npm run record -- --scenario freight --all
 //        options: --model <id> (default claude-opus-5-5), --concurrency <n>, --force
 //
-// A hard cap of MAX_CALLS headless calls is enforced across all runs using
-// recordings/calls.log, so re-running cannot quietly spend more.
+// A hard cap of MAX_CALLS headless calls per scenario is enforced across all
+// runs using calls.log in that scenario's recordings folder, so re-running
+// cannot quietly spend more.
 
 import { spawn, execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { loadSampleEmails, type EmailMessage } from "../lib/emails.ts";
-import { EXTRACTION_JSON_SCHEMA, ExtractionSchema } from "../lib/extraction/schema.ts";
-import { SYSTEM_PROMPT, buildUserMessage, promptFingerprint, sha256 } from "../lib/extraction/prompt.ts";
+import { loadFreightEmails, loadSampleEmails, type EmailMessage } from "../lib/emails.ts";
+import { buildUserMessage, sha256 } from "../lib/extraction/prompt.ts";
+import { FREIGHT_SPEC } from "../lib/freight/spec.ts";
 import { recordingsDir } from "../lib/providers/replay.ts";
+import { GENERAL_SPEC, type ExtractionSpec } from "../lib/providers/spec.ts";
 
 const MAX_CALLS = 60;
 const EFFORT = "medium";
@@ -26,7 +29,13 @@ const args = process.argv.slice(2);
 const model = valueOf("--model") ?? "claude-opus-5-5";
 const concurrency = Number(valueOf("--concurrency") ?? "1");
 const force = args.includes("--force");
-const ids = args.filter((a, i) => !a.startsWith("--") && !["--model", "--concurrency"].includes(args[i - 1] ?? ""));
+const scenario = valueOf("--scenario") ?? "general";
+if (scenario !== "general" && scenario !== "freight") {
+  console.error(`Unknown scenario "${scenario}" (use general or freight)`);
+  process.exit(1);
+}
+const spec: ExtractionSpec<unknown> = scenario === "freight" ? FREIGHT_SPEC : GENERAL_SPEC;
+const ids = args.filter((a, i) => !a.startsWith("--") && !["--model", "--concurrency", "--scenario"].includes(args[i - 1] ?? ""));
 
 function valueOf(flag: string): string | undefined {
   const i = args.indexOf(flag);
@@ -37,7 +46,7 @@ function now(): string {
   return execFileSync("date", ["-u", "+%Y-%m-%dT%H:%M:%SZ"], { encoding: "utf8" }).trim();
 }
 
-const dir = recordingsDir();
+const dir = recordingsDir(scenario);
 mkdirSync(dir, { recursive: true });
 const logFile = path.join(dir, "calls.log");
 
@@ -48,7 +57,7 @@ function callsSoFar(): number {
 
 const cliVersion = execFileSync("claude", ["--version"], { encoding: "utf8" }).trim().split(" ")[0];
 
-const emails = loadSampleEmails();
+const emails = scenario === "freight" ? loadFreightEmails() : loadSampleEmails();
 const selected = args.includes("--all") ? emails : emails.filter((e) => ids.includes(e.id));
 const todo = selected.filter((e) => force || !existsSync(path.join(dir, `${e.id}.json`)));
 if (todo.length === 0) {
@@ -57,7 +66,7 @@ if (todo.length === 0) {
 }
 
 let reserved = callsSoFar();
-console.log(`Headless calls so far: ${reserved} of ${MAX_CALLS}. To record: ${todo.map((e) => e.id).join(", ")}`);
+console.log(`Scenario ${scenario}. Headless calls so far: ${reserved} of ${MAX_CALLS}. To record: ${todo.map((e) => e.id).join(", ")}`);
 
 function runClaude(userMessage: string): Promise<{ code: number | null; stdout: string; stderr: string }> {
   return new Promise((resolve) => {
@@ -67,8 +76,8 @@ function runClaude(userMessage: string): Promise<{ code: number | null; stdout: 
         "-p",
         "--model", model,
         "--effort", EFFORT,
-        "--system-prompt", SYSTEM_PROMPT,
-        "--json-schema", JSON.stringify(EXTRACTION_JSON_SCHEMA),
+        "--system-prompt", spec.systemPrompt,
+        "--json-schema", JSON.stringify(spec.jsonSchema),
         "--tools", "",
         "--output-format", "json",
         "--safe-mode",
@@ -102,7 +111,7 @@ async function recordOne(email: EmailMessage): Promise<void> {
     // reported below
   }
   const structured = envelope.structured_output ?? tryParse(envelope.result);
-  const check = ExtractionSchema.safeParse(structured);
+  const check = spec.schema.safeParse(structured);
   const modelsReported = Object.keys((envelope.modelUsage as Record<string, unknown>) ?? {});
   const ok = code === 0 && envelope.is_error !== true && check.success;
   appendFileSync(
@@ -114,12 +123,12 @@ async function recordOne(email: EmailMessage): Promise<void> {
     return;
   }
   const usage = envelope.usage as Record<string, unknown> | undefined;
-  const fp = promptFingerprint();
+  const fp = spec.fingerprint();
   const recording = {
     email_id: email.id,
     produced: {
       how: `Claude Code CLI ${cliVersion} in print mode (claude -p), built-in tools disabled, same system prompt and JSON schema as the live API path`,
-      tool: "claude -p --system-prompt <SYSTEM_PROMPT> --json-schema <EXTRACTION_JSON_SCHEMA> --tools \"\" --effort medium --output-format json --safe-mode",
+      tool: `claude -p --system-prompt <${spec.promptName}> --json-schema <${spec.schemaName}> --tools "" --effort medium --output-format json --safe-mode`,
       tool_version: cliVersion,
       model_requested: model,
       models_reported: modelsReported,

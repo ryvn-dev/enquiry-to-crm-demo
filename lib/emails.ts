@@ -47,15 +47,29 @@ export function samplesDir(): string {
   return path.join(projectRoot(), "samples");
 }
 
-export function loadSampleEmails(): EmailMessage[] {
-  const dir = path.join(samplesDir(), "emails");
+/** Every .eml file in a folder, sorted by file name. */
+export function loadEmailsIn(dir: string): EmailMessage[] {
   return readdirSync(dir)
     .filter((f) => f.endsWith(".eml"))
     .sort()
     .map((f) => parseEmail(f.replace(/\.eml$/, ""), readFileSync(path.join(dir, f), "utf8")));
 }
 
+export function loadSampleEmails(): EmailMessage[] {
+  return loadEmailsIn(path.join(samplesDir(), "emails"));
+}
+
 export function loadSampleEmail(id: string): EmailMessage | undefined {
   if (!/^[a-z0-9-]+$/.test(id)) return undefined;
   return loadSampleEmails().find((e) => e.id === id);
+}
+
+/** The freight quote request samples (samples/freight/emails). */
+export function loadFreightEmails(): EmailMessage[] {
+  return loadEmailsIn(path.join(samplesDir(), "freight", "emails"));
+}
+
+export function loadFreightEmail(id: string): EmailMessage | undefined {
+  if (!/^[a-z0-9-]+$/.test(id)) return undefined;
+  return loadFreightEmails().find((e) => e.id === id);
 }

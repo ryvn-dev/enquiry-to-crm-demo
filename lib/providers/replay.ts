@@ -1,14 +1,16 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import type { EmailMessage } from "../emails.ts";
-import { ExtractionSchema } from "../extraction/schema.ts";
-import { buildUserMessage, promptFingerprint, sha256 } from "../extraction/prompt.ts";
+import type { Extraction } from "../extraction/schema.ts";
+import { buildUserMessage, sha256 } from "../extraction/prompt.ts";
 import { projectRoot } from "../paths.ts";
 import { RecordingSchema } from "./recording.ts";
+import { GENERAL_SPEC, type ExtractionSpec, type ScenarioId } from "./spec.ts";
 import { ExtractionError, type ExtractionProvider, type ExtractionResult } from "./types.ts";
 
-export function recordingsDir(): string {
-  return path.join(projectRoot(), "recordings");
+/** recordings/ for the general scenario, recordings/freight/ for freight quote requests. */
+export function recordingsDir(scenario: ScenarioId = "general"): string {
+  return scenario === "general" ? path.join(projectRoot(), "recordings") : path.join(projectRoot(), "recordings", scenario);
 }
 
 export interface RecordingsSummary {
@@ -39,21 +41,23 @@ export function recordingsSummary(dir: string = recordingsDir()): RecordingsSumm
  * with the same system prompt, schema and user message as the current code;
  * otherwise it is reported as stale instead of being shown as if it were current.
  */
-export class ReplayProvider implements ExtractionProvider {
+export class ReplayProvider<T = Extraction> implements ExtractionProvider<T> {
   readonly mode = "replay" as const;
   private readonly dir: string;
+  private readonly spec: ExtractionSpec<T>;
 
-  constructor(dir: string = recordingsDir()) {
+  constructor(dir: string = recordingsDir(), spec?: ExtractionSpec<T>) {
     this.dir = dir;
+    this.spec = spec ?? (GENERAL_SPEC as unknown as ExtractionSpec<T>);
   }
 
-  async extract(email: EmailMessage): Promise<ExtractionResult> {
+  async extract(email: EmailMessage): Promise<ExtractionResult<T>> {
     const file = path.join(this.dir, `${email.id}.json`);
     if (!existsSync(file)) {
       throw new ExtractionError("recording_missing", `No recorded model output for ${email.id}`);
     }
     const recording = RecordingSchema.parse(JSON.parse(readFileSync(file, "utf8")));
-    const current = promptFingerprint();
+    const current = this.spec.fingerprint();
     const stale: string[] = [];
     if (recording.fingerprint.prompt_sha256 !== current.promptSha256) stale.push("system prompt");
     if (recording.fingerprint.schema_sha256 !== current.schemaSha256) stale.push("schema");
@@ -61,7 +65,7 @@ export class ReplayProvider implements ExtractionProvider {
     if (stale.length > 0) {
       throw new ExtractionError("recording_stale", `Recording for ${email.id} was made with a different ${stale.join(", ")}; re-record it`);
     }
-    const parsed = ExtractionSchema.safeParse(recording.output);
+    const parsed = this.spec.schema.safeParse(recording.output);
     if (!parsed.success) {
       throw new ExtractionError("invalid_output", `Recorded output for ${email.id} does not match the schema: ${parsed.error.message}`);
     }

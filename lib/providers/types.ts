@@ -3,8 +3,8 @@ import type { Extraction } from "../extraction/schema.ts";
 
 export type ProviderMode = "replay" | "live";
 
-export interface ExtractionResult {
-  extraction: Extraction;
+export interface ExtractionResult<T = Extraction> {
+  extraction: T;
   /** Model id that produced the output. */
   model: string;
   /** ISO timestamp of when the output was produced. */
@@ -13,9 +13,9 @@ export interface ExtractionResult {
   how: string;
 }
 
-export interface ExtractionProvider {
+export interface ExtractionProvider<T = Extraction> {
   mode: ProviderMode;
-  extract(email: EmailMessage): Promise<ExtractionResult>;
+  extract(email: EmailMessage): Promise<ExtractionResult<T>>;
 }
 
 export class ExtractionError extends Error {

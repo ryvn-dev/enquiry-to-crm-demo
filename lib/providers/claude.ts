@@ -1,7 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { EmailMessage } from "../emails.ts";
-import { EXTRACTION_JSON_SCHEMA, ExtractionSchema } from "../extraction/schema.ts";
-import { SYSTEM_PROMPT, buildUserMessage } from "../extraction/prompt.ts";
+import type { Extraction } from "../extraction/schema.ts";
+import { buildUserMessage } from "../extraction/prompt.ts";
+import { GENERAL_SPEC, type ExtractionSpec } from "./spec.ts";
 import { ExtractionError, type ExtractionProvider, type ExtractionResult } from "./types.ts";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
@@ -20,15 +21,17 @@ export type ClaudeRequest = Anthropic.Beta.Messages.MessageCreateParamsNonStream
  * declines on a safety classifier the API retries on a fallback model inside
  * the same call. The model that actually answered is recorded.
  */
-export class ClaudeProvider implements ExtractionProvider {
+export class ClaudeProvider<T = Extraction> implements ExtractionProvider<T> {
   readonly mode = "live" as const;
   private readonly client: Anthropic;
   private readonly model: string;
+  private readonly spec: ExtractionSpec<T>;
 
-  constructor(options: { client?: Anthropic; model?: string } = {}) {
+  constructor(options: { client?: Anthropic; model?: string; spec?: ExtractionSpec<T> } = {}) {
     // With no client passed in, the SDK reads ANTHROPIC_API_KEY from the environment.
     this.client = options.client ?? new Anthropic();
     this.model = options.model ?? DEFAULT_MODEL;
+    this.spec = options.spec ?? (GENERAL_SPEC as unknown as ExtractionSpec<T>);
   }
 
   buildRequest(email: EmailMessage): ClaudeRequest {
@@ -37,16 +40,16 @@ export class ClaudeProvider implements ExtractionProvider {
       max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      system: SYSTEM_PROMPT,
+      system: this.spec.systemPrompt,
       messages: [{ role: "user", content: buildUserMessage(email) }],
       output_config: {
         effort: EFFORT,
-        format: { type: "json_schema", schema: EXTRACTION_JSON_SCHEMA },
+        format: { type: "json_schema", schema: this.spec.jsonSchema },
       },
     };
   }
 
-  async extract(email: EmailMessage): Promise<ExtractionResult> {
+  async extract(email: EmailMessage): Promise<ExtractionResult<T>> {
     let message: Anthropic.Beta.Messages.BetaMessage;
     try {
       message = await this.client.beta.messages.create(this.buildRequest(email));
@@ -83,7 +86,7 @@ export class ClaudeProvider implements ExtractionProvider {
     } catch {
       throw new ExtractionError("invalid_output", "The model's reply was not valid JSON.");
     }
-    const parsed = ExtractionSchema.safeParse(json);
+    const parsed = this.spec.schema.safeParse(json);
     if (!parsed.success) {
       throw new ExtractionError("invalid_output", `The model's reply does not match the schema: ${parsed.error.message}`);
     }
