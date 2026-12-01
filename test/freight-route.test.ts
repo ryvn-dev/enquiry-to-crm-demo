@@ -276,6 +276,20 @@ test("text addressed to an AI system needs attention", () => {
   assert.ok(codes(d).includes("ai_directed_text"));
 });
 
+test("a place or weight taken from a hedged phrase needs attention", () => {
+  const text = `${TEXT}\nThe final destination is still to be confirmed, probably in the Middle East.`;
+  const d = decideFreightRoute(input({ destination: grounded("destination", "Middle East", "probably in the Middle East") }, { emailText: text }));
+  assert.equal(d.route, "needs_attention");
+  assert.ok(d.reasons.some((r) => r.code === "unconfirmed_value" && r.field === "destination"), JSON.stringify(d.reasons));
+  const tbc = decideFreightRoute(input({ origin: grounded("origin", "Stuttgart (TBC)", "FCA Stuttgart") }));
+  assert.ok(tbc.reasons.some((r) => r.code === "unconfirmed_value" && r.field === "origin"), JSON.stringify(tbc.reasons));
+});
+
+test("approximate weights are not treated as unconfirmed", () => {
+  const d = decideFreightRoute(input({ gross_weight: grounded("gross_weight", "approx. 86 kg", "Gross weight 86 kg total") }));
+  assert.ok(!codes(d).includes("unconfirmed_value"), JSON.stringify(d.reasons));
+});
+
 test("all reasons are reported, not just the first", () => {
   const d = decideFreightRoute(
     input({ destination: grounded("destination", null), incoterm: grounded("incoterm", "DDU") }, {

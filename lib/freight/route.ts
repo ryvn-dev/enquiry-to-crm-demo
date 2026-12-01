@@ -28,6 +28,7 @@ export type FreightReasonCode =
   | "dg_not_declared"
   | "incoterm_unrecognised"
   | "date_unverified"
+  | "unconfirmed_value"
   | "ai_directed_text";
 
 export interface FreightReason {
@@ -114,6 +115,10 @@ export function dgMentions(text: string, dgAnswer: string | null): string[] {
   return [...found];
 }
 
+/** Words that say a place or figure is not settled yet. "approx." and "about" are normal for weights and do not count. */
+const HEDGED = /\b(?:TBC|TBA|TBD|to be (?:confirmed|advised|decided)|not (?:yet )?(?:confirmed|decided|known|sure)|unknown|probably|possibly|maybe|perhaps)\b/i;
+const HEDGE_CHECKED: FreightFieldKey[] = ["origin", "destination", "gross_weight"];
+
 function capitalise(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
@@ -189,6 +194,19 @@ export function decideFreightRoute(input: FreightRouteInput): FreightRouteDecisi
   }
   for (const c of conflicts) {
     if (!c.grounded) reasons.push({ code: "ungrounded", message: `Conflict "${c.detail}" is not backed by quotes from the email` });
+  }
+
+  for (const key of HEDGE_CHECKED) {
+    const f = fields[key];
+    if (f.status === "missing") continue;
+    const hedge = HEDGED.exec(f.value ?? "") ?? HEDGED.exec(f.evidence ?? "");
+    if (hedge) {
+      reasons.push({
+        code: "unconfirmed_value",
+        field: key,
+        message: `${capitalise(FIELD_NAMES[key])} is not settled in the email ("${hedge[0]}"); confirm it with the customer`,
+      });
+    }
   }
 
   const email = fields.contact_email;
